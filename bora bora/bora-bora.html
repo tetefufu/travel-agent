@@ -206,8 +206,11 @@ const BB_RATES = {
   '2027-05-17': {stregis:8273,  fourseasons:10504, fourseasonsPlunge:12717, westin:6597,  westinPlunge:7982},
   '2027-05-24': {stregis:10790, fourseasons:9819,  fourseasonsPlunge:12060, westin:6618,  westinPlunge:8008},
   '2027-05-31': {stregis:7736,  fourseasons:9545,  fourseasonsPlunge:11965, westin:6796,  westinPlunge:8223},
-  // booked trip: 1,736,884 XPF / 5 nights, converted ≈58,000 AED total — real price, not a research estimate
-  '2027-05-09': {stregis:11600, fourseasons:null,  fourseasonsPlunge:null,  westin:null,  westinPlunge:null},
+  // booked trip, real confirmation #75234470 (bora bora/updates-2026-12/updates dec 2026.txt):
+  // "Total for Stay" 1,466,243 XPF / 5 nights, converted at the project's standard XPF->USD (0.00954)
+  // then USD->AED (3.67) rate = ≈51,336 AED total, ≈10,267 AED/night. Real price, not a research estimate.
+  // (Supersedes a stale 1,736,884 XPF figure that was never sourced to the actual confirmation.)
+  '2027-05-09': {stregis:10267, fourseasons:null,  fourseasonsPlunge:null,  westin:null,  westinPlunge:null},
 };
 // fallback rate to use when a week is sold out (nearest available week), flagged with ★ in UI
 const BB_FALLBACK = {fourseasons:8409, westin:5830, westinPlunge:8079}; // fourseasons: avg of w1/w3; westin/-plunge: w2 value
