@@ -436,18 +436,22 @@ function populateWeekSelect(){
 
 function populateFlightSelect(){
   const sel = document.getElementById('flightSelect');
-  sel.innerHTML = FLIGHTS.map((f,i)=>
-    `<option value="${i}">${f.id} — ${f.label} — ${f.total.toLocaleString()} AED</option>`
-  ).join('');
+  const order = FLIGHTS.map((f,i)=>i).sort((a,b)=>FLIGHTS[a].total-FLIGHTS[b].total);
+  sel.innerHTML = order.map(i=>{
+    const f = FLIGHTS[i];
+    return `<option value="${i}">${f.id} — ${f.label} — ${f.total.toLocaleString()} AED</option>`;
+  }).join('');
   const defaultIdx = FLIGHTS.findIndex(f=>f.id==='3F');
   sel.value = defaultIdx !== -1 ? defaultIdx : 0; // default to Qatar 3F, else cheapest
 }
 
 function populateTahitiSelect(){
   const sel = document.getElementById('tahitiSelect');
-  sel.innerHTML = TAHITI_OPTIONS.map((t,i)=>
-    `<option value="${i}">${t.cabin} — ${t.label.replace(/^[^—]+— /,'')} — ${t.total.toLocaleString()} AED</option>`
-  ).join('');
+  const order = TAHITI_OPTIONS.map((t,i)=>i).sort((a,b)=>TAHITI_OPTIONS[a].total-TAHITI_OPTIONS[b].total);
+  sel.innerHTML = order.map(i=>{
+    const t = TAHITI_OPTIONS[i];
+    return `<option value="${i}">${t.cabin} — ${t.label.replace(/^[^—]+— /,'')} — ${t.total.toLocaleString()} AED</option>`;
+  }).join('');
   // default to Air Tahiti Nui Economy — matches the existing convention that Business-cabin DXB<>LAX
   // picks still pair with Economy Tahiti legs; only the Premium Economy flight option starts on PE.
   sel.value = TAHITI_OPTIONS.findIndex(t=>t.id==='atn-y');
