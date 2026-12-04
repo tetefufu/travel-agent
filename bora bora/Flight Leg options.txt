@@ -22,15 +22,18 @@ Trip | Route             | Airline (stops)         | Class            |   Price 
 1C   | PPT > BOB > PPT   | Air Tahiti (0s)         | Economy          |      1,500 |       3,000 |
 1C   | LAX > DXB         | British Airways (1s)    | Economy          |      2,600 |       5,200 |      20,800
      |                   |                         |                  |            |             |
-3A   | DXB > LAX         | Emirates (0s)           | Economy          |      2,300 |       4,600 |
-3A   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      4,400 |       8,800 |
-3A   | PPT > BOB > PPT   | Air Tahiti (0s)         | Economy          |      1,500 |       3,000 |
-3A   | LAX > DXB         | Emirates (0s)           | Economy          |      2,300 |       4,600 |      21,000
+3A   | DXB <> LAX (RT)   | Emirates (0s, verified) | Economy          |      6,010 |      12,020 |
+3A   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      3,949 |       7,898 |
+3A   | PPT > BOB > PPT   | Air Moana/Air Tahiti (0s)| Economy         |      1,240 |       2,480 |      22,398
      |                   |                         |                  |            |             |
 3C   | DXB > LAX         | British Airways (1s)    | Economy          |      2,600 |       5,200 |
-3C   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      4,400 |       8,800 |
-3C   | PPT > BOB > PPT   | Air Tahiti (0s)         | Economy          |      1,500 |       3,000 |
-3C   | LAX > DXB         | British Airways (1s)    | Economy          |      2,600 |       5,200 |      22,200
+3C   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      3,949 |       7,898 |
+3C   | PPT > BOB > PPT   | Air Moana/Air Tahiti (0s)| Economy         |      1,240 |       2,480 |
+3C   | LAX > DXB         | British Airways (1s)    | Economy          |      2,600 |       5,200 |      20,778
+     |                   |                         |                  |            |             |
+3T   | DXB <> LAX (RT)   | Turkish Airlines (1s, verified)| Economy   |      5,318 |      10,636 |
+3T   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      3,949 |       7,898 |
+3T   | PPT > BOB > PPT   | Air Moana/Air Tahiti (0s)| Economy         |      1,240 |       2,480 |      21,014
      |                   |                         |                  |            |             |
 2D   | DXB > SFO         | Emirates (0s)           | Premium Economy  |      3,000 |       6,000 |
 2D   | SFO > PPT > SFO   | French Bee (0s)         | Premium Economy  |      4,900 |       9,800 |
@@ -42,10 +45,9 @@ Trip | Route             | Airline (stops)         | Class            |   Price 
 1D   | PPT > BOB > PPT   | Air Tahiti (0s)         | Economy          |      1,500 |       3,000 |
 1D   | LAX > DXB         | Emirates (0s)           | Premium Economy  |      3,800 |       7,600 |      30,600
      |                   |                         |                  |            |             |
-3D   | DXB > LAX         | Emirates (0s)           | Premium Economy  |      3,800 |       7,600 |
-3D   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Premium Economy  |      7,000 |      14,000 |
-3D   | PPT > BOB > PPT   | Air Tahiti (0s)         | Economy          |      1,500 |       3,000 |
-3D   | LAX > DXB         | Emirates (0s)           | Premium Economy  |      3,800 |       7,600 |      32,200
+3D   | DXB <> LAX (RT)   | Emirates (0s, verified) | Premium Economy  |     12,450 |      24,900 |
+3D   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Premium Economy  |     13,473 |      26,946 |
+3D   | PPT > BOB > PPT   | Air Moana/Air Tahiti (0s)| Economy (no PE cabin)|  1,240 |       2,480 |      54,326
      |                   |                         |                  |            |             |
 2B   | DXB > SFO         | Emirates (0s)           | Business         |     17,300 |      34,600 |
 2B   | SFO > PPT > SFO   | United (0s)             | Economy          |      2,400 |       4,800 |
@@ -57,10 +59,9 @@ Trip | Route             | Airline (stops)         | Class            |   Price 
 1B   | PPT > BOB > PPT   | Air Tahiti (0s)         | Economy          |      1,500 |       3,000 |
 1B   | LAX > DXB         | Emirates (0s)           | Business         |     23,900 |      47,800 |      94,200
      |                   |                         |                  |            |             |
-3B   | DXB > LAX         | Emirates (0s)           | Business         |     23,900 |      47,800 |
-3B   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      4,400 |       8,800 |
-3B   | PPT > BOB > PPT   | Air Tahiti (0s)         | Economy          |      1,500 |       3,000 |
-3B   | LAX > DXB         | Emirates (0s)           | Business         |     23,900 |      47,800 |     107,400
+3B   | DXB <> LAX (RT)   | Emirates (0s, verified) | Business         |     35,150 |      70,300 |
+3B   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      3,949 |       7,898 |
+3B   | PPT > BOB > PPT   | Air Moana/Air Tahiti (0s)| Economy         |      1,240 |       2,480 |      80,678
      |                   |                         |                  |            |             |
 1Q   | DXB > SFO         | Qatar Airways (quoted)* | Business         |     17,000 |      17,000 |
 1Q   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      4,400 |       8,800 |
@@ -76,10 +77,14 @@ Trip | Route             | Airline (stops)         | Class            |   Price 
 3E   | LAX > BOB > LAX   | Qatar Airways (1s, PPT) | Economy Semi-Flex|      8,543 |      17,085 |
 3E   | LAX > DXB         | Emirates (0s)           | Economy          |      2,300 |       4,600 |      26,285**
      |                   |                         |                  |            |             |
-3F   | DXB > LAX         | Qatar Airways (verified)***| Business      |     21,720 |      21,720 |
-3F   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      4,400 |       8,800 |
-3F   | PPT > BOB > PPT   | Air Tahiti (0s)         | Economy          |      1,500 |       3,000 |
-3F   | LAX > DXB         | Qatar Airways (verified)***| Business      |     21,720 |      21,720 |      55,240
+3F   | DXB > LAX         | Qatar Airways (verified)****| Business     |     13,675 |      27,350 |
+3F   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      3,949 |       7,898 |
+3F   | PPT > BOB > PPT   | Air Moana/Air Tahiti (0s)| Economy         |      1,240 |       2,480 |
+3F   | LAX > DXB         | Qatar Airways (verified)****| Business     |     13,845 |      27,690 |      65,418
+     |                   |                         |                  |            |             |
+3U   | DXB <> LAX (RT)   | Turkish Airlines (1s, verified)| Business  |     23,925 |      47,850 |
+3U   | LAX > PPT > LAX   | Air Tahiti Nui (0s)     | Economy          |      3,949 |       7,898 |
+3U   | PPT > BOB > PPT   | Air Moana/Air Tahiti (0s)| Economy         |      1,240 |       2,480 |      58,228
 
 Notes:
 - 0s = nonstop, 1s = 1 stop.
@@ -87,8 +92,11 @@ Notes:
 - A = Emirates Economy. B = Emirates Business. C = cheapest connecting-airline Economy. D = Premium Economy (Emirates on DXB legs; Air Tahiti Nui Manava Premium on LAX<>PPT; French Bee Premium on SFO<>PPT).
 - PPT > BOB > PPT stays Economy in every trip — Air Tahiti's ATR turboprop on this route has no premium cabin.
 - Air Tahiti Nui Poerava business class excluded from this comparison per earlier request.
-- Cheapest overall: 2C (Turkish Economy, SFO both ends) - AED 15,400 for 2. Cheapest Premium Economy: 2D - AED 24,800 for 2. Cheapest with Emirates Economy: 2A - AED 15,800 for 2.
-- Figures are current live-market estimates rounded to nearest 100 AED, not confirmed April-May 2027 fares (not released yet).
-- * 1Q/3Q: DXB<>SFO/LAX long-haul figure (34,000 / 29,000 total) is a Business quote sourced from flywithaccess.com, split evenly pp/leg here for table consistency — not itemized by the source, and Tahiti-leg inclusion in the original quote is unconfirmed (added separately above at the usual economy rate). This reseller is unverified — young domain, hidden owner, part of a cluster of near-identical discount-broker sites — confirm directly with Qatar before paying. See caution note in bora-bora.html footer.
-- ** 3E's LAX<>BOB leg (17,085 AED / $4,652.18, Economy Semi-Flex, 1 stop via PPT) is a real, confirmed quote from qatarairways.com for 14→21 May 2027 (ties directly to the booked St Regis week). Paired here with the cheapest Emirates DXB<>LAX economy round trip to complete the itinerary.
-- *** 3F's DXB<>LAX long-haul figure (43,440 total) is a verified Business quote direct from qatarairways.com, split evenly pp/leg here for table consistency. Tahiti legs added separately above at the usual economy rate, same as 1Q/3Q/1B/2B/3B. Unlike 1Q/3Q, this is a direct-from-airline quote, not a reseller fare.
+- Cheapest overall (1x/2x families, SFO routing, historical): 2C (Turkish Economy, SFO both ends) - AED 15,400 for 2. These families are no longer the booked routing — see note below.
+- **Routing is now locked as the 3x family** (DXB<>LAX out and back, no SFO/Vegas leg) per the close-out plan's Phase 1 calendar — 1x/2x/1Q/1B/1C/1D/2A/2B/2C/2D rows above are kept for historical reference only, not live options. Within 3x: cheapest economy is 3C (British Airways, AED 20,778 trip total for 2 — note 3C's long-haul leg predates this research round and hasn't been re-verified against real dates) < 3T (Turkish, 21,014) < 3A (Emirates, 22,398). Cheapest Premium Economy is 3D (Emirates, 54,326 for 2 — no Qatar PE option exists on this route, see below). Cheapest Business is 3U (Turkish, 58,228 for 2) < 3F (Qatar, 65,418 for 2) < 3B (Emirates, 80,678 for 2).
+- **Tahiti-leg figures updated 2026-12-04** (Round 3, real anchor-date fares from `lax-ppt-bob-flights-price-research-2027.csv`, superseding the old flat 4,400/1,500pp estimates): LAX<>PPT<>LAX Economy 3,949pp (ATN nonstop) / Premium Economy 13,473pp (ATN Manava); PPT<>BOB<>PPT 1,240pp RT (cheapest same-day Air Moana/Air Tahiti combo). Per the existing convention above, Business-cabin DXB<>LAX rows (3B/3F/3U) keep the Tahiti legs priced in Economy — only the Premium Economy row (3D) upgrades the LAX<>PPT leg to match.
+- Figures for 1x/2x/1Q/1B/1C/1D/2A/2B/2C/2D rows are older live-market estimates rounded to nearest 100 AED, not confirmed against the real April-May 2027 dates. 3A/3B/3D/3F/3T/3U are real, date-verified quotes from the 2026-12-04 research round (see `bora bora/research-decisions.md`, "DXB ↔ LAX Fare Research — Round 3").
+- * 1Q/3Q: **SUPERSEDED 2026-12-04** — these reseller (flywithaccess.com) Business quotes are superseded by 3F's real qatarairways.com figures below, which are both direct-from-airline and cheaper. Kept for historical reference only; do not use these for booking.
+- ** 3E's LAX<>BOB leg (17,085 AED / $4,652.18, Economy Semi-Flex, 1 stop via PPT) is a real, confirmed quote from qatarairways.com for 14→21 May 2027 (ties directly to the booked St Regis week). Paired here with the cheapest Emirates DXB<>LAX economy round trip to complete the itinerary. Predates the Phase-1 locked calendar (real dates are 1→17 May, not 14→21 May) — needs re-verification if this route combination is still of interest.
+- *** 3A/3B/3D's Emirates DXB<>LAX figures (6,010 Economy / 35,150 Business / 12,450 Premium Economy, each a real round-trip-per-person total, not a doubled one-way estimate) and 3T/3U's Turkish Airlines figures (5,318 Economy / 23,925 Business) are verified 2026-12-04 against the real locked dates (dep 1 May, return 17 May 2027) — see `bora bora/research-decisions.md` for the full ±3-day date-flex grid each was pulled from and the cheapest-day call-outs.
+- **** 3F's DXB<>LAX Qatar Business figures (13,675 one-way out / 13,845 one-way back, AED pp, direct from qatarairways.com) replace the previous 43,440-total estimate, which was built by doubling a single one-way quote rather than pricing a real round trip — the real round-trip total (27,520 pp) is significantly cheaper. Verified 2026-12-04 against the real locked dates.

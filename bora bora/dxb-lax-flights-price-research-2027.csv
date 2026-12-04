@@ -1,0 +1,57 @@
+Leg,Cabin,Date,Airline,Stops,Duration_Hours,Price_AED_pp,Notes,Scraped_Date
+DXB-LAX RT,Economy,2027-04-28,Qatar Airways,1 (DOH),N/A,6160,"Round-trip grid (qatarairways.com flexible-calendar); price shown is cheapest return date for this departure (Tue 18 or Thu 20 May). Full return-date row: 6420/6420 (14/17 May) 6270/6270 (15/16 May) 6160/6160 (18/20 May). Source: live AED fare, booking class Y.",2026-12-04
+DXB-LAX RT,Economy,2027-04-29,Qatar Airways,1 (DOH),N/A,6160,"Identical pricing to 28 Apr in every return-date cell checked.",2026-12-04
+DXB-LAX RT,Economy,2027-04-30,Qatar Airways,1 (DOH),N/A,6270,"Cheapest return date this departure: 18/20 May. Full row: 6530/6530 (14/17 May) 6380/6380 (15/16 May) 6270/6270 (18/20 May).",2026-12-04
+DXB-LAX RT,Economy,2027-05-01,Qatar Airways,1 (DOH),N/A,6270,"ANCHOR departure date. Identical pricing to 30 Apr. Anchor combo (1 May out / 17 May back) = AED 6,530 - the row max, not the row min. Cheapest same-departure combo is 6,270 (return 18 or 20 May).",2026-12-04
+DXB-LAX RT,Economy,2027-05-02,Qatar Airways,1 (DOH),N/A,6160,"Same tier as 28/29 Apr.",2026-12-04
+DXB-LAX RT,Economy,2027-05-03,Qatar Airways,1 (DOH),N/A,6160,"Same tier as 28/29 Apr.",2026-12-04
+DXB-LAX RT,Economy,2027-05-04,Qatar Airways,1 (DOH),N/A,6160,"Not directly screenshotted (grid column cut off in viewport) - inferred from consistent pattern where 28/29 Apr and 2/3 May are always identical; treat as pattern-inferred, not independently confirmed.",2026-12-04
+DXB-LAX,Business,2027-04-28,Qatar Airways,1 (DOH),19h10m-37h15m range,13555,"One-way DXB-LAX, Business Comfort fare bucket. Per-date one-way grid from qatarairways.com flight-selection page (genuine one-way breakdown, not RT/2).",2026-12-04
+DXB-LAX,Business,2027-04-29,Qatar Airways,1 (DOH),N/A,13555,"One-way DXB-LAX.",2026-12-04
+DXB-LAX,Business,2027-04-30,Qatar Airways,1 (DOH),N/A,13675,"One-way DXB-LAX.",2026-12-04
+DXB-LAX,Business,2027-05-01,Qatar Airways,1 (DOH),25h35m,13675,"ANCHOR departure. Lowest fare = 23:25 DXB dep, 1 stop DOH, 25h35m, Business Comfort AED 13,675 total for 1 pax (Business Elite upsell also offered at AED 21,325). Note: cheapest specific flight (05:50 dep, 19h10m) pairs a short DXB-DOH hop in First cabin with the DOH-LAX long-haul in Business/Qsuite - a value add, not a downgrade, flagged directly on qatarairways.com as 'Mixed travel classes'.",2026-12-04
+DXB-LAX,Business,2027-05-02,Qatar Airways,1 (DOH),N/A,14045,"One-way DXB-LAX - highest of the 7-day window.",2026-12-04
+DXB-LAX,Business,2027-05-03,Qatar Airways,1 (DOH),N/A,13555,"One-way DXB-LAX.",2026-12-04
+DXB-LAX,Business,2027-05-04,Qatar Airways,1 (DOH),N/A,13555,"One-way DXB-LAX.",2026-12-04
+LAX-DXB,Business,2027-05-14,Qatar Airways,2,22h20m-24h25m range,13845,"One-way LAX-DXB (return leg), Business Comfort. Lowest fare flights all show 2 stops on this direction (no clean 1-stop return found in the window).",2026-12-04
+LAX-DXB,Business,2027-05-15,Qatar Airways,2,N/A,13505,"One-way LAX-DXB.",2026-12-04
+LAX-DXB,Business,2027-05-16,Qatar Airways,2,N/A,13495,"One-way LAX-DXB - cheapest of the 7-day window.",2026-12-04
+LAX-DXB,Business,2027-05-17,Qatar Airways,2,22h45m,13845,"ANCHOR return date. Lowest fare = 11:40 LAX dep, 2 stops, 22h45m, Business Comfort AED 13,845 total for 1 pax.",2026-12-04
+LAX-DXB,Business,2027-05-18,Qatar Airways,2,N/A,13385,"One-way LAX-DXB - cheapest of the 7-day window (tied with 20 May).",2026-12-04
+LAX-DXB,Business,2027-05-19,Qatar Airways,2,N/A,13845,"One-way LAX-DXB.",2026-12-04
+LAX-DXB,Business,2027-05-20,Qatar Airways,2,N/A,13385,"One-way LAX-DXB - cheapest of the 7-day window (tied with 18 May).",2026-12-04
+DXB-LAX RT,Economy,2027-04-28,Emirates,0 (nonstop),16h20m,5870,"Round-trip grid from emirates.com (native AED display, +/-3 days tool). Price = cheapest return date for this departure (16/17/18/19/20 May all tie at this price). Weekend-adjacent departures (30 Apr/1 May) carry a premium.",2026-12-04
+DXB-LAX RT,Economy,2027-04-29,Emirates,0 (nonstop),16h20m,5870,"Same tier as 28 Apr.",2026-12-04
+DXB-LAX RT,Economy,2027-04-30,Emirates,0 (nonstop),16h20m,6010,"Weekend-adjacent departure premium (+140 AED vs 28/29 Apr).",2026-12-04
+DXB-LAX RT,Economy,2027-05-01,Emirates,0 (nonstop),16h20m,6010,"ANCHOR departure. Paired with 17 May return = AED 6,010 (matches independent single-flight quote of USD 1,637 x 3.67 ~ AED 6,008 - cross-check consistent). Cheapest same-departure combo is also 6,010 (return 16/17/18/19 May all tie).",2026-12-04
+DXB-LAX RT,Economy,2027-05-02,Emirates,0 (nonstop),16h20m,5870,"Same tier as 28/29 Apr.",2026-12-04
+DXB-LAX RT,Economy,2027-05-03,Emirates,0 (nonstop),16h20m,5870,"Same tier as 28/29 Apr.",2026-12-04
+DXB-LAX RT,Economy,2027-05-04,Emirates,0 (nonstop),16h20m,5870,"Same tier as 28/29 Apr.",2026-12-04
+DXB-LAX RT,Premium Economy,2027-04-28,Emirates,0 (nonstop),16h20m,12300,"Round-trip grid from emirates.com. Price = cheapest return date for this departure.",2026-12-04
+DXB-LAX RT,Premium Economy,2027-04-29,Emirates,0 (nonstop),16h20m,12300,"Same tier as 28 Apr.",2026-12-04
+DXB-LAX RT,Premium Economy,2027-04-30,Emirates,0 (nonstop),16h20m,12450,"Weekend-adjacent departure premium.",2026-12-04
+DXB-LAX RT,Premium Economy,2027-05-01,Emirates,0 (nonstop),16h20m,12450,"ANCHOR departure, paired with 17 May return = AED 12,450.",2026-12-04
+DXB-LAX RT,Premium Economy,2027-05-02,Emirates,0 (nonstop),16h20m,12300,"Same tier as 28/29 Apr.",2026-12-04
+DXB-LAX RT,Premium Economy,2027-05-03,Emirates,0 (nonstop),16h20m,12300,"Same tier as 28/29 Apr.",2026-12-04
+DXB-LAX RT,Premium Economy,2027-05-04,Emirates,0 (nonstop),16h20m,12300,"Same tier as 28/29 Apr.",2026-12-04
+DXB-LAX RT,Business,2027-04-28,Emirates,0 (nonstop),16h20m,32650,"Round-trip grid from emirates.com. Price is flat across every outbound date in the window when paired with a non-Fri/non-Mon return - only the RETURN date drives price for Emirates business, not the outbound date.",2026-12-04
+DXB-LAX RT,Business,2027-04-29,Emirates,0 (nonstop),16h20m,32650,"Flat, see 28 Apr note.",2026-12-04
+DXB-LAX RT,Business,2027-04-30,Emirates,0 (nonstop),16h20m,32650,"Flat, see 28 Apr note.",2026-12-04
+DXB-LAX RT,Business,2027-05-01,Emirates,0 (nonstop),16h20m,35150,"ANCHOR departure, paired with 17 May return = AED 35,150 - the expensive tier. Pairing the SAME outbound (1 May) with 15/16/18/19/20 May return instead drops it to AED 32,650 (saves 2,500 AED pp) - outbound date barely matters, RETURN date on 14 or 17 May is what's expensive.",2026-12-04
+DXB-LAX RT,Business,2027-05-02,Emirates,0 (nonstop),16h20m,32650,"Flat, see 28 Apr note.",2026-12-04
+DXB-LAX RT,Business,2027-05-03,Emirates,0 (nonstop),16h20m,32650,"Flat, see 28 Apr note.",2026-12-04
+DXB-LAX RT,Business,2027-05-04,Emirates,0 (nonstop),16h20m,32650,"Flat, see 28 Apr note.",2026-12-04
+DXB-LAX RT,Economy,2027-04-28,Turkish Airlines,1 (IST),19h55m-32h5m range,5400,"USD 1,471->1,460 range converted at 3.67 AED/USD (project standard rate); shown value is cheapest return date for this departure. Source: Google Flights date-grid filtered to Turkish Airlines only.",2026-12-04
+DXB-LAX RT,Economy,2027-04-29,Turkish Airlines,1 (IST),N/A,5358,"USD 1,460 min.",2026-12-04
+DXB-LAX RT,Economy,2027-04-30,Turkish Airlines,1 (IST),N/A,5358,"USD 1,460 min.",2026-12-04
+DXB-LAX RT,Economy,2027-05-01,Turkish Airlines,1 (IST),19h55m,5318,"ANCHOR departure. Paired with 17 May return = USD 1,449 (AED 5,318) - already the cheapest combo in the whole grid, no savings available by shifting either date for Turkish economy. Cross-checks against independent single-flight quote of USD 1,455.",2026-12-04
+DXB-LAX RT,Economy,2027-05-02,Turkish Airlines,1 (IST),N/A,5318,"USD 1,449 min, same tier as 1 May.",2026-12-04
+DXB-LAX RT,Economy,2027-05-03,Turkish Airlines,1 (IST),N/A,5358,"USD 1,460 min.",2026-12-04
+DXB-LAX RT,Economy,2027-05-04,Turkish Airlines,1 (IST),N/A,5318,"USD 1,449 min, same tier as 1/2 May.",2026-12-04
+DXB-LAX RT,Business,2027-04-28,Turkish Airlines,1 (IST),N/A,23925,"USD 6,519 min converted at 3.67. Source: Google Flights date-grid filtered to Turkish Airlines only.",2026-12-04
+DXB-LAX RT,Business,2027-04-29,Turkish Airlines,1 (IST),N/A,24025,"USD 6,546 min.",2026-12-04
+DXB-LAX RT,Business,2027-04-30,Turkish Airlines,1 (IST),N/A,24105,"USD 6,568 min.",2026-12-04
+DXB-LAX RT,Business,2027-05-01,Turkish Airlines,1 (IST),32h5m,23925,"ANCHOR departure. Paired with 17 May return = USD 6,519 (AED 23,925) - already the cheapest combo available in the window for this departure; shifting dates saves nothing further except avoiding the 20 May return spike. Cross-checks against independent single-flight quote of USD 6,519/6,518.",2026-12-04
+DXB-LAX RT,Business,2027-05-02,Turkish Airlines,1 (IST),N/A,23925,"USD 6,519 min, same tier as 1 May.",2026-12-04
+DXB-LAX RT,Business,2027-05-03,Turkish Airlines,1 (IST),N/A,23925,"USD 6,519 min, same tier as 1 May.",2026-12-04
+DXB-LAX RT,Business,2027-05-04,Turkish Airlines,1 (IST),N/A,23925,"USD 6,519 min, same tier as 1 May. Avoid 20 May return specifically - spikes to USD 7,745-7,794 (AED ~28,400-28,600) across every departure date checked.",2026-12-04

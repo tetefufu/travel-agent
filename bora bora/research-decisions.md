@@ -357,3 +357,77 @@ Royal Bora Bora and Village Temanuata (no overwater bungalows, see Step 0 table)
 - Re-check Maitai's Overwater Bungalow availability on different dates or via a direct call, since the aggregator gap looks like a booking-inventory issue rather than the room not existing.
 - Watch for an InterContinental Thalasso Spa reopening announcement before ruling it out long-term.
 - If any of these hotels should be wired into `bora-bora.html`'s `RATES` object and hotel-selector array, that's a separate follow-up task — not done here.
+
+---
+
+## Exact Calendar — Locked 2026-12-03
+
+St. Regis Bora Bora is booked (confirmation #75234470, prepayment already charged): check-in **Sun 09 May 2027**, check-out **Fri 14 May 2027** (5 nights). This is now the hardest, non-negotiable anchor for the whole trip — see `bora bora/done.txt`.
+
+**Correction to the night counts above:** the "17-day itinerary locked 2026-09-22" note earlier in this file (Trip Sequence section) still says "4 nights SF... 3 nights LA" — that was superseded by the 2026-09-24 Page Rebuild entry further down ("California nights corrected to 10") and by `bora-bora.html`'s actual hardcoded day text, which has always been **SF 3 · Carmel 1 · Big Sur 1 · Santa Barbara 1 · LA 4**. Treat 3 SF / 4 LA as correct; the earlier line was just never fixed at the top.
+
+**New hard constraint (2026-12-03): Sakhi's work-approved leave can't start before 1 May 2027** — Dubai departure must be on/after 1 May. Back-solving the full 10-night California skeleton from the fixed 9 May Bora Bora check-in would put departure on 28 Apr, 3 days too early.
+
+**Resolution (user's idea, 2026-12-03): split the LA stay around Bora Bora** instead of cutting any nights — 1 of LA's 4 nights before flying out to Bora Bora, the other 3 after returning, on the way home. This preserves every planned night at every stop and, as a side effect, far exceeds the risk-audit's single buffer-night recommendation for the BOB→PPT→LAX→DXB connection (3 nights at the LAX hub vs. the 1 it asked for) — no separate buffer line item is needed.
+
+**Locked day-by-day:**
+
+| Date (2027) | Day | Event |
+|---|---|---|
+| Sat 01 May | 1 | Depart DXB → LAX (family 3x: DXB↔LAX both ways, LAX→SFO hop right after arrival) |
+| Sun 02 May | 2 | Arrive/check in San Francisco (Fairmont SF) |
+| Mon 03 May | 3 | San Francisco — full day |
+| Tue 04 May | 4 | San Francisco — relaxed day |
+| Wed 05 May | 5 | Carmel (L'Auberge Carmel), 1 night |
+| Thu 06 May | 6 | Big Sur (Post Ranch Inn), 1 night |
+| Fri 07 May | 7 | Santa Barbara (Rosewood Miramar Beach), 1 night |
+| Sat 08 May | 8 | Los Angeles (Waldorf Astoria Beverly Hills) check-in, return rental car — 1 of 4 LA nights, pre-Bora Bora |
+| **Sun 09 May** | 9 | LAX → PPT → BOB, St. Regis check-in *(real confirmed date)* |
+| Mon 10 – Thu 13 May | 10–13 | Bora Bora (5 nights total: 9–13 May) |
+| **Fri 14 May** | 14 | BOB → PPT → LAX *(real confirmed St. Regis checkout date)*, check back into an LA hotel — remaining 3 of 4 LA nights, post-Bora Bora |
+| Sat 15 – Sun 16 May | 15–16 | Los Angeles |
+| Mon 17 May | 17 | LAX → DXB |
+
+Totals: SF 3 · Carmel 1 · Big Sur 1 · Santa Barbara 1 · LA 4 (1+3 split) · Bora Bora 5 — unchanged from the original skeleton, 17 days total, shifted 3 days later than the un-constrained back-solve and with LA split either side of the fixed Bora Bora block.
+
+**Open follow-up (Phase 4, not blocking):** whether the split LA stay re-books as two stays at the same hotel (Waldorf Astoria) or a different property for the 3-night return leg (e.g. airport-adjacent vs. back into the city), and whether splitting costs more than one continuous 4-night stay would have — see `todo.txt`.
+
+**Bug flagged for Phase 8 (found while cross-checking this, unrelated to the calendar fix above):** `bora bora/bora-bora.html`'s `BB_WEEKS` array has a `booked:true` entry at `'2027-05-15'` ("15–20 May 2027") — doesn't match the real booking (09–14 May). `bora bora/risk-audit.html`'s footer repeats the same wrong week. Not fixed here — this file is research/decisions only; the actual HTML/output fix happens in Phase 8 of the close-out plan.
+
+---
+
+## DXB ↔ LAX Fare Research — Round 3, date-flex grid (2026-12-04)
+
+Phase 2 of the close-out plan: re-verify the international backbone against the real locked dates (outbound **Sat 01 May 2027**, return **Mon 17 May 2027**) and check ±3 days on each end to confirm whether a cheaper day to fly exists. Covers Qatar Airways, Emirates, and — per user's "whichever is cheapest" instruction — Turkish Airlines, which prior research already flagged as the cheapest connecting economy option. Raw per-date grid data: `bora bora/dxb-lax-flights-price-research-2027.csv`.
+
+### Methodology
+- **Qatar Airways & Emirates**: priced directly on qatarairways.com / emirates.com, native AED display. Both sites exposed a built-in date-flex grid (Qatar's "flexible-calendar" tool, Emirates' "+/- 3 days" checkbox) that returned the full 7×7 matrix (outbound Wed 28 Apr–Tue 04 May × return Fri 14–Thu 20 May) in one query — far more efficient than sampling single dates. Qatar's booking flow additionally broke business class down into genuine one-way DXB→LAX and LAX→DXB fares (not just round-trip totals).
+- **Turkish Airlines**: has no equivalent date-flex grid feature on its own site; used Google Flights' date-grid tool filtered to "Turkish Airlines only," same 7×7 window, then converted USD→AED at the project's standard 3.67 rate.
+- **Qatar has no Premium Economy cabin at all** on this route (confirmed: the booking engine's cabin selector offers only Economy and Business/First) — excluded from the PE comparison entirely, not a data gap.
+- **Turkish Premium Economy**: no clean single-carrier PE fare surfaced in Google Flights' full result list for this route (only mixed Economy+PE itineraries on other carriers) — treated as not available.
+- Emirates/Turkish grids were read via accessibility text extraction (row/column order inferred from the repeating 7-value-then-date-label pattern); Qatar's grid was visually confirmed via screenshot. Every anchor-date cell (1 May / 17 May) independently cross-checks against a separate single-date flight-list quote on each engine, so confidence in the anchor figures is high even where the surrounding grid's exact row alignment is inferred rather than pixel-confirmed.
+
+### Results — cheapest day found per airline × cabin (AED pp, round trip unless noted)
+
+| Airline | Cabin | Anchor (1→17 May) | Cheapest in ±3-day window | Savings | Notes |
+|---|---|---|---|---|---|
+| Qatar Airways | Economy | 6,530 | 6,160 (dep 28/29 Apr or 2/3 May, return 18 or 20 May) | 370 | Routes via DOH, 1 stop |
+| Qatar Airways | Business | 27,520 (13,675 out + 13,845 back, true one-way split) | 26,950 (dep 28/29 Apr or 3/4 May + return 18 or 20 May) | 570 | Cheapest flight pairs a short DXB–DOH hop in First with the long-haul in Business/Qsuite — a value-add, not a downgrade |
+| Qatar Airways | Premium Economy | — | — | — | **Not offered** — no PE cabin on this route |
+| Emirates | Economy | 6,010 | 5,870 (shift outbound only; return date barely matters) | 140 | Nonstop, 16h20m |
+| Emirates | Premium Economy | 12,450 | 12,300 (shift outbound only) | 150 | Nonstop |
+| Emirates | Business | 35,150 | 32,650 (shift return off 14/17 May; outbound date barely matters) | 2,500 | Nonstop — biggest single lever in this whole research round |
+| Turkish Airlines | Economy | 5,318 (1,449 USD) | 5,318 — **already optimal** | 0 | 1 stop via IST, ~20h |
+| Turkish Airlines | Business | 23,925 (6,519 USD) | 23,925 — **already optimal** | 0 | 1 stop via IST, ~32h; avoid pairing with a 20 May return — spikes to ~28,400+ |
+| Turkish Airlines | Premium Economy | — | — | — | Not offered as a clean single-carrier fare on this route |
+
+### Key findings
+- **Turkish Airlines undercuts Emirates on every cabin checked** and is cheaper than Qatar too — AED 5,318 economy / 23,925 business round trip, vs. Emirates' 6,010 / 35,150 and Qatar's 6,530 / 27,520 at the anchor dates. Trade-off: 1 stop via Istanbul, ~4-16h longer than Emirates' nonstop.
+- **Emirates business class is driven almost entirely by the RETURN date, not the outbound date** — 14 May and 17 May returns both carry a flat 2,500 AED/pp premium over every other return date in the window, regardless of which outbound day is chosen. This is the single biggest easy saving found this round, but shifting the return off 17 May conflicts with the locked St Regis Bora Bora checkout chain (Fri 14 May BOB→PPT→LAX) — see the Phase-1 locked calendar above. Flagging for awareness, not actioning.
+- **Qatar's real round-trip business fare (27,520 AED) is dramatically cheaper than the old `Flight Leg options.txt` "3F" figure** (43,440 AED, built by doubling a one-way quote). The old figure wasn't wrong as a one-way price — it just wasn't representative of booking this as a single round-trip PNR, which Qatar prices well below 2× one-way. This supersedes 3F below.
+- **Qatar's cheapest business routing includes a First-class short hop** (DXB–DOH) bundled into the long-haul Business fare — worth knowing when comparing "business" fares across airlines, since this one includes a brief First-class segment at no extra cost.
+- The 1Q/3Q reseller rows in `Flight Leg options.txt` (flywithaccess.com, flagged as an unverified source) are now superseded by this round's direct-from-qatarairways.com figures and should be treated as stale.
+
+### Not actioned
+- No itinerary dates were changed. All of the above is informational — the locked calendar (Phase 1) stays as-is unless the user decides a 140–2,500 AED/pp saving is worth reworking the fixed hotel chain around.
+- `bora-bora.html` / `risk-audit.html` not touched — Phase 8, later.

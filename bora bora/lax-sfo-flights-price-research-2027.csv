@@ -1,0 +1,22 @@
+Leg,Cabin,Date,Airline,Stops,Duration_Hours,Price_AED_pp,Notes,Scraped_Date
+LAX-SFO,Economy,2027-04-28,Alaska,0 (nonstop),1h40m,217,"Cheapest nonstop economy fare, Google Flights live search (google.com/travel/flights), 1 adult, one-way. ±3-day date-flex check around the locked 01 May 2027 LAX-SFO hop date (same-day as DXB-LAX arrival per research-decisions.md).",2026-12-04
+LAX-SFO,Premium Economy,2027-04-28,Frontier,0 (nonstop),1h36m,580,"Google Flights 'Premium economy' filter surfaces only Frontier's extra-legroom 'Stretch' seating on this route - not a true premium economy product (no wider seat/separate cabin service). No other carrier (Alaska/Delta/United/American/Southwest) offers a nonstop PE fare on LAX-SFO. Treat as approximate, not a genuine PE fare.",2026-12-04
+LAX-SFO,Business,2027-04-28,Alaska,0 (nonstop),1h41m,584,"Cheapest fare under Google Flights' 'Business' filter, which surfaces each mainline carrier's domestic First Class product (Alaska/Delta/United/American) - not international lie-flat business. Alaska First Class is cheapest on every date checked. Southwest has no premium cabin at all and never appears.",2026-12-04
+LAX-SFO,Economy,2027-04-29,Alaska,0 (nonstop),1h41m,217,"Cheapest nonstop economy fare, Google Flights live search, 1 adult, one-way.",2026-12-04
+LAX-SFO,Premium Economy,2027-04-29,Frontier,0 (nonstop),1h36m,580,"Same Frontier 'Stretch' seating caveat as 2027-04-28 - not a true premium economy product.",2026-12-04
+LAX-SFO,Business,2027-04-29,Alaska,0 (nonstop),1h41m,584,"Alaska domestic First Class, cheapest under the 'Business' filter - same caveat as 2027-04-28.",2026-12-04
+LAX-SFO,Economy,2027-04-30,Alaska,0 (nonstop),1h41m,345,"Cheapest nonstop economy fare, Google Flights live search, 1 adult, one-way.",2026-12-04
+LAX-SFO,Premium Economy,2027-04-30,Frontier,0 (nonstop),1h36m,580,"Same Frontier 'Stretch' seating caveat as 2027-04-28 - not a true premium economy product.",2026-12-04
+LAX-SFO,Business,2027-04-30,Alaska,0 (nonstop),1h40m,779,"Alaska domestic First Class, cheapest under the 'Business' filter - same caveat as 2027-04-28.",2026-12-04
+LAX-SFO,Economy,2027-05-01,Alaska,0 (nonstop),1h41m,345,"ANCHOR DATE - locked LAX-SFO hop date from research-decisions.md 'Exact Calendar - Locked 2026-12-03' (same day as DXB-LAX arrival). Cheapest nonstop economy fare, Google Flights live search, 1 adult, one-way. Supersedes the flat ~480 AED placeholder from the 2026-09-24 search (done.txt/todo.txt/HOP_COST_PP) which never varied by date.",2026-12-04
+LAX-SFO,Premium Economy,2027-05-01,Frontier,0 (nonstop),1h36m,657,"ANCHOR DATE. Same Frontier 'Stretch' seating caveat as 2027-04-28 - not a true premium economy product.",2026-12-04
+LAX-SFO,Business,2027-05-01,Alaska,0 (nonstop),1h40m,713,"ANCHOR DATE. Alaska domestic First Class, cheapest under the 'Business' filter - same caveat as 2027-04-28.",2026-12-04
+LAX-SFO,Economy,2027-05-02,Alaska,0 (nonstop),1h41m,411,"Cheapest nonstop economy fare, Google Flights live search, 1 adult, one-way. Price insights flagged this date as 'currently high' relative to typical.",2026-12-04
+LAX-SFO,Premium Economy,2027-05-02,Frontier,0 (nonstop),1h36m,657,"Same Frontier 'Stretch' seating caveat as 2027-04-28 - not a true premium economy product.",2026-12-04
+LAX-SFO,Business,2027-05-02,Alaska,0 (nonstop),1h41m,779,"Alaska domestic First Class, cheapest under the 'Business' filter - same caveat as 2027-04-28.",2026-12-04
+LAX-SFO,Economy,2027-05-03,Alaska,0 (nonstop),1h41m,345,"Cheapest nonstop economy fare, Google Flights live search, 1 adult, one-way.",2026-12-04
+LAX-SFO,Premium Economy,2027-05-03,Frontier,0 (nonstop),1h36m,580,"Same Frontier 'Stretch' seating caveat as 2027-04-28 - not a true premium economy product.",2026-12-04
+LAX-SFO,Business,2027-05-03,Alaska,0 (nonstop),1h40m,713,"Alaska domestic First Class, cheapest under the 'Business' filter - same caveat as 2027-04-28.",2026-12-04
+LAX-SFO,Economy,2027-05-04,Alaska,0 (nonstop),1h41m,217,"Cheapest nonstop economy fare, Google Flights live search, 1 adult, one-way.",2026-12-04
+LAX-SFO,Premium Economy,2027-05-04,Frontier,0 (nonstop),1h36m,503,"Same Frontier 'Stretch' seating caveat as 2027-04-28 - not a true premium economy product.",2026-12-04
+LAX-SFO,Business,2027-05-04,Alaska,0 (nonstop),1h40m,584,"Alaska domestic First Class, cheapest under the 'Business' filter - same caveat as 2027-04-28.",2026-12-04

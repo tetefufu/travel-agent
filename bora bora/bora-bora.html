@@ -136,8 +136,8 @@
           <span class="oprice" id="extraHopPrice">—</span>
         </label>
         <label class="opt-row" style="margin-top:6px;">
-          <input type="checkbox" id="bufferNight" checked>
-          <span class="oname">Add LAX/SFO buffer night after Bora Bora<span class="opt-sub">de-risks the BOB→PPT→hub→DXB same-day connection — adds 1 day to the itinerary</span></span>
+          <input type="checkbox" id="bufferNight">
+          <span class="oname">Add LAX/SFO buffer night after Bora Bora<span class="opt-sub">off by default — the locked calendar's split LA stay (1 night pre / 3 nights post) already exceeds this; only needed if exploring a non-booked week</span></span>
           <span class="oprice" id="bufferNightPrice">—</span>
         </label>
       </details>
@@ -187,7 +187,7 @@ const WEEKS = [
   {id:'2027-05-17', label:'17–22 May 2027', eid:true,  cheapest:false},
   {id:'2027-05-24', label:'24–29 May 2027', eid:false, cheapest:false},
   {id:'2027-05-31', label:'31 May–5 Jun 2027', eid:false, cheapest:true},
-  {id:'2027-05-15', label:'15–20 May 2027', eid:false, cheapest:false, booked:true},
+  {id:'2027-05-09', label:'9–14 May 2027 (Sun–Fri, real dates)', eid:false, cheapest:false, booked:true},
 ];
 
 // Bora Bora hotel rates AED/night, entry-level room. null = sold out that week.
@@ -203,7 +203,7 @@ const BB_RATES = {
   '2027-05-24': {stregis:10790, fourseasons:9819,  fourseasonsPlunge:12060, westin:6618,  westinPlunge:8008},
   '2027-05-31': {stregis:7736,  fourseasons:9545,  fourseasonsPlunge:11965, westin:6796,  westinPlunge:8223},
   // booked trip: 1,736,884 XPF / 5 nights, converted ≈58,000 AED total — real price, not a research estimate
-  '2027-05-15': {stregis:11600, fourseasons:null,  fourseasonsPlunge:null,  westin:null,  westinPlunge:null},
+  '2027-05-09': {stregis:11600, fourseasons:null,  fourseasonsPlunge:null,  westin:null,  westinPlunge:null},
 };
 // fallback rate to use when a week is sold out (nearest available week), flagged with ★ in UI
 const BB_FALLBACK = {fourseasons:8409, westin:5830, westinPlunge:8079}; // fourseasons: avg of w1/w3; westin/-plunge: w2 value
@@ -248,34 +248,52 @@ const BB_NIGHTS = 5;
 const BB_MEALS_EST = 6881; // fixed resort/fine dining estimate for 5 nights, unchanged from prior research
 const WESTIN_SPLIT_TRANSFER = 600; // unconfirmed resort-to-resort transfer estimate
 
-// Flights: bora bora/Flight Leg options.txt, 12 options, AED total for 2 pax
+// Real Tahiti-leg totals (2pax AED), Round 3 research 2026-12-04, anchor dates (dep 9 May, return 14 May 2027):
+// bora bora/lax-ppt-bob-flights-price-research-2027.csv — ATN nonstop LAX<>PPT RT (3,949/13,473 AED pp by
+// cabin) + cheapest same-day Air Moana/Air Tahiti PPT<>BOB RT (1,240 Economy pp). Supersedes the old flat
+// 11,800 AED estimate. Per the existing convention in `Flight Leg options.txt` (see 1B/2B/3B/3F rows),
+// Business-cabin DXB<>LAX options keep the Tahiti legs priced in Economy — only Premium Economy rows
+// upgrade the LAX<>PPT leg to match (PPT<>BOB has no premium cabin at all, stays Economy everywhere).
+const TAHITI_LEGS_ECONOMY_2PAX = 10378;
+const TAHITI_LEGS_PE_2PAX = 29426;
+
+// Flights: bora bora/Flight Leg options.txt, AED total for 2 pax
 // group: 1 = DXB<>SFO out / LAX<>DXB back (no CA-leg hop needed)
 //        2 = DXB<>SFO out / SFO<>DXB back (needs LAX->SFO hop before BB flight)
 //        3 = DXB<>LAX out and back (needs LAX->SFO hop right after arrival)
+// 1x/2x figures are older live-market estimates, not re-verified against the real dates — kept for
+// historical reference only (routing is locked to the 3x family, see research-decisions.md Round 3).
 const FLIGHTS = [
   {id:'2C', group:2, label:'Economy — cheapest (Turkish, via SFO)', total:15400},
   {id:'2A', group:2, label:'Economy — Emirates (via SFO)', total:15800},
   {id:'1A', group:1, label:'Economy — Emirates (SFO out / LAX back)', total:20400},
   {id:'1C', group:1, label:'Economy — cheapest connecting (SFO out / LAX back)', total:20800},
-  {id:'3A', group:3, label:'Economy — Emirates (via LAX)', total:21000},
-  {id:'3C', group:3, label:'Economy — cheapest connecting (via LAX)', total:22200},
+  // 3A/3D/3B/3C/3T/3U: long-haul legs verified direct from the airline (Round 3, 2026-12-04) +
+  // TAHITI_LEGS_*_2PAX above, by cabin.
+  {id:'3A', group:3, label:'Economy — Emirates (via LAX)', total:12020+TAHITI_LEGS_ECONOMY_2PAX},
+  {id:'3T', group:3, label:'Economy — Turkish Airlines, 1 stop IST (via LAX)', total:10636+TAHITI_LEGS_ECONOMY_2PAX},
+  {id:'3C', group:3, label:'Economy — cheapest connecting (via LAX)', total:10400+TAHITI_LEGS_ECONOMY_2PAX},
   {id:'2D', group:2, label:'Premium Economy (via SFO)', total:24800},
   {id:'1D', group:1, label:'Premium Economy (SFO out / LAX back)', total:30600},
-  {id:'3D', group:3, label:'Premium Economy (via LAX)', total:32200},
+  {id:'3D', group:3, label:'Premium Economy — Emirates (via LAX)', total:24900+TAHITI_LEGS_PE_2PAX},
   {id:'2B', group:2, label:'Business (via SFO)', total:77000},
   {id:'1B', group:1, label:'Business (SFO out / LAX back)', total:94200},
-  {id:'3B', group:3, label:'Business (via LAX)', total:107400},
-  // Qatar quotes via flywithaccess.com — unverified reseller, see footer caution note.
-  // Quoted figures are DXB<>SFO/LAX long-haul only; + TAHITI_LEGS_ECONOMY (11,800 AED: LAX<>PPT<>LAX + PPT<>BOB<>PPT) added below.
+  {id:'3B', group:3, label:'Business — Emirates (via LAX)', total:70300+TAHITI_LEGS_ECONOMY_2PAX},
+  // Qatar quotes via flywithaccess.com — unverified reseller, see footer caution note. SUPERSEDED by
+  // the verified 3F quote below; kept for historical reference only, not live options.
   {id:'1Q', group:1, label:'Business — Qatar Airways (SFO out / LAX back) ⚠ verify fare source', total:34000+11800},
   {id:'3Q', group:3, label:'Business — Qatar Airways (via LAX) ⚠ verify fare source', total:29000+11800},
   // Real quote, 14→21 May 2027: LAX<>BOB direct (1 stop via PPT), Economy Semi-Flex,
-  // $4,652.18 total (2pax) ≈ 17,085 AED, + Emirates DXB<>LAX economy round trip (9,200 AED)
+  // $4,652.18 total (2pax) ≈ 17,085 AED, + Emirates DXB<>LAX economy round trip (9,200 AED).
+  // Predates the Phase-1 locked calendar (real dates are 1→17 May, not 14→21 May) — not re-verified.
   {id:'3E', group:3, label:'Economy Semi-Flex — real LAX↔BOB quote (+ Emirates DXB↔LAX)', total:26285},
-  // Verified quote direct from qatarairways.com — DXB<>LAX long-haul only; Tahiti legs added below
-  {id:'3F', group:3, label:'Business — Qatar Airways DXB↔LAX return (verified, + Tahiti economy legs)', total:43440+11800},
+  // Verified direct from qatarairways.com (Round 3, 2026-12-04): DXB<>LAX business RT 13,675 out +
+  // 13,845 back = 27,520pp = 55,040 total 2pax, + TAHITI_LEGS_ECONOMY_2PAX (Tahiti legs stay Economy).
+  {id:'3F', group:3, label:'Business — Qatar Airways DXB↔LAX return (verified, + Tahiti legs)', total:55040+TAHITI_LEGS_ECONOMY_2PAX},
+  {id:'3U', group:3, label:'Business — Turkish Airlines, 1 stop IST (via LAX)', total:47850+TAHITI_LEGS_ECONOMY_2PAX},
 ];
-const HOP_COST_PP = 480; // AED, LAX<->SFO one-way economy, Google Flights live search
+const HOP_COST_PP = 345; // AED, LAX<->SFO one-way economy, real anchor-date (1 May 2027) fare —
+// see bora bora/lax-sfo-flights-price-research-2027.csv, supersedes the old 480 AED flat placeholder
 const HOP_COST = HOP_COST_PP * 2;
 
 // Separate, manually-toggled extra SFO<->LAX flight — independent of the auto hop-row above.
@@ -304,7 +322,7 @@ const ACTIVITIES = [
 ];
 
 const BB_HOTEL_OPTIONS = [
-  {key:'stregis', name:'St. Regis', sub:'5 nights, Overwater Superior'},
+  {key:'stregis', name:'St. Regis', sub:'5 nights, Overwater Superior', bookedSub:'5 nights, Overwater Deluxe Otemanu Villa — BOOKED, Conf #75234470'},
   {key:'fourseasons', name:'Four Seasons', sub:'5 nights, Beach-View Overwater'},
   {key:'westin', name:'Westin', sub:'5 nights, Overwater (value tier)'},
   {key:'split', name:'St. Regis + Westin split', sub:'3 nights St. Regis / 2 nights Westin Plunge Pool OWB'},
@@ -392,7 +410,7 @@ function populateBBHotels(){
   el.innerHTML = BB_HOTEL_OPTIONS.map((h,i)=>`
     <label class="opt-row" data-hotel="${h.key}">
       <input type="radio" name="bbhotel" value="${h.key}" ${i===0?'checked':''}>
-      <span class="oname">${h.name}<span class="opt-sub">${h.sub}</span></span>
+      <span class="oname">${h.name}<span class="opt-sub" id="bbh-sub-${h.key}">${h.sub}</span></span>
       <span class="oprice" id="bbh-${h.key}">—</span>
     </label>
   `).join('');
@@ -550,6 +568,8 @@ function updateBudget(){
     const r = computeBBHotelCost(weekIdx, h.key);
     const cell = document.getElementById('bbh-'+h.key);
     if(cell) cell.textContent = r.cost.toLocaleString() + ' AED' + (r.estimated?' ★':'');
+    const subCell = document.getElementById('bbh-sub-'+h.key);
+    if(subCell) subCell.textContent = (week.booked && h.bookedSub) ? h.bookedSub : h.sub;
     if(h.key === hotelKey){ bbHotelCost = r.cost; bbHotelEstimated = r.estimated; }
   });
   document.querySelectorAll('#bbHotelOptions .opt-row').forEach(row=>{
@@ -604,7 +624,7 @@ function updateBudget(){
   // footer note
   const anyEst = bbHotelEstimated || ca.anyEstimated;
   document.getElementById('footerNotes').innerHTML =
-    `Prices are 2-passenger, AED, from live researched rates (24 Sep 2026) for the exact selected week — not interpolated. ` +
+    `Prices are 2-passenger, AED, from live researched rates (24 Sep 2026; flights and the LAX↔SFO hop re-verified 4 Dec 2026 against the real locked dates) for the exact selected week — not interpolated. ` +
     (anyEst ? `★ marks a line where the exact week was sold out on the booking engine at research time; nearest available week's rate is shown as a flagged estimate. ` : '') +
     `California car rental/meals/activities and Bora Bora dining are unresearched placeholder estimates, unchanged methodology from prior planning. Includes a ${CA_ONEWAY_DROPFEE.toLocaleString()} AED one-way SF→LA rental drop fee (researched range, not a confirmed quote). Split-hotel transfer cost (${WESTIN_SPLIT_TRANSFER} AED) is unconfirmed. ` +
     `Qatar Airways fares (1Q/3Q) were quoted via flywithaccess.com — an unverified reseller (young domain, hidden owner, part of a cluster of near-identical discount-broker sites) — confirm directly with Qatar before paying. ` +
