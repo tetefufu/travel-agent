@@ -164,12 +164,14 @@
     <div class="field">
       <details>
         <summary>California hotels (fixed picks, priced for selected week)</summary>
+        <label class="fieldlabel" for="caMode">California leg</label>
+        <select id="caMode">
+          <option value="lux">Luxury picks — researched week rates</option>
+          <option value="cheap">Cheaper 4.7★+ picks</option>
+          <option value="skip">Skip California — 0 AED</option>
+        </select>
         <div id="caHotels"></div>
-        <label class="opt-row" style="margin-top:6px;">
-          <input type="checkbox" id="caCheap">
-          <span class="oname">Use cheaper 4.7★+ picks instead<span class="opt-sub" id="caCheapSub"></span></span>
-          <span class="oprice" id="caCheapPrice">—</span>
-        </label>
+        <div class="note" id="caModeNote"></div>
       </details>
     </div>
   </section>
@@ -561,13 +563,16 @@ function computeActivitiesCost(){
   return {total: total + BB_MEALS_EST, count};
 }
 
-function computeCAHotelCost(weekIdx, useCACheap){
+function computeCAHotelCost(weekIdx, caMode){
   let total = 0;
   let anyEstimated = false;
   CA_HOTELS.forEach(h=>{
     const nameCell = document.getElementById('can-'+h.key);
     const cell = document.getElementById('cah-'+h.key);
-    if(useCACheap){
+    if(caMode === 'skip'){
+      if(nameCell) nameCell.textContent = h.name;
+      if(cell) cell.textContent = '0 AED — skipped';
+    } else if(caMode === 'cheap'){
       const ch = CA_CHEAP_HOTELS.find(c=>c.key===h.key);
       const cost = ch.nightRate * ch.nights;
       total += cost;
@@ -647,14 +652,17 @@ function updateBudget(){
   });
 
   // CA hotels
-  const useCACheap = document.getElementById('caCheap').checked;
-  const ca = computeCAHotelCost(weekIdx, useCACheap);
+  const caMode = document.getElementById('caMode').value;
+  const skipCA = caMode === 'skip';
+  const useCACheap = caMode === 'cheap';
+  const ca = computeCAHotelCost(weekIdx, caMode);
   const caHotelTotal = ca.total;
-  document.getElementById('c-cahotel').textContent = caHotelTotal.toLocaleString() + ' AED' + (!useCACheap && ca.anyEstimated?' ★':'');
-  document.getElementById('caCheapPrice').textContent = CA_CHEAP_TOTAL.toLocaleString() + ' AED';
-  document.getElementById('caCheapSub').textContent = useCACheap
-    ? ' — ' + CA_CHEAP_HOTELS.map(h=>h.name).join(' · ')
-    : '';
+  document.getElementById('c-cahotel').textContent = caHotelTotal.toLocaleString() + ' AED' + (caMode==='lux' && ca.anyEstimated?' ★':'');
+  document.getElementById('caModeNote').textContent = skipCA
+    ? 'California hotels, car rental, meals, activities and buffer night all set to 0 AED. The flight option above still routes via California — no verified direct DXB↔Bora Bora fare exists in this repo yet, so the flight line is unchanged.'
+    : useCACheap
+      ? 'Cheaper picks total ' + CA_CHEAP_TOTAL.toLocaleString() + ' AED: ' + CA_CHEAP_HOTELS.map(h=>h.name).join(' · ')
+      : '';
 
   // buffer night — one extra hub-city hotel night, same rate source (cheap toggle aware)
   const hub = RETURN_HUB[flight.group];
@@ -662,11 +670,11 @@ function updateBudget(){
   const hubNightRate = useCACheap
     ? CA_CHEAP_HOTELS.find(h=>h.key===hubKey).nightRate
     : getCARate(weekIdx, hubKey).value;
-  document.getElementById('bufferNightPrice').textContent = hubNightRate.toLocaleString() + ' AED (' + hub + ')';
-  const bufferCost = bufferNight ? hubNightRate : 0;
+  document.getElementById('bufferNightPrice').textContent = skipCA ? '0 AED — skipped' : hubNightRate.toLocaleString() + ' AED (' + hub + ')';
+  const bufferCost = (bufferNight && !skipCA) ? hubNightRate : 0;
 
   // CA misc (car rental + meals + activities, plus the one-way SF->LA rental drop fee)
-  const caMisc = Math.round(CA_MISC_PER_NIGHT * CA_NIGHTS_TOTAL) + CA_ONEWAY_DROPFEE;
+  const caMisc = skipCA ? 0 : Math.round(CA_MISC_PER_NIGHT * CA_NIGHTS_TOTAL) + CA_ONEWAY_DROPFEE;
   document.getElementById('c-camisc').textContent = caMisc.toLocaleString() + ' AED';
 
   // total
@@ -719,6 +727,16 @@ function selfTest(){
   const laSoldOut = getCARate(4, 'la');
   assertEq('LA sold-out week4 estimated flag', laSoldOut.estimated, true);
   assertEq('LA sold-out week4 fallback value', laSoldOut.value, 4712);
+  // skip-California mode zeroes every CA cost line
+  const caSelect = document.getElementById('caMode');
+  const prevCAMode = caSelect.value;
+  caSelect.value = 'skip';
+  updateBudget();
+  assertEq('skipCA zeroes CA hotels', computeCAHotelCost(0, 'skip').total, 0);
+  assertEq('skipCA zeroes CA misc row', document.getElementById('c-camisc').textContent, '0 AED');
+  assertEq('skipCA zeroes CA hotel row', document.getElementById('c-cahotel').textContent, '0 AED');
+  caSelect.value = prevCAMode;
+  updateBudget();
   // route family hop logic
   assertEq('group1 flight id', FLIGHTS[2].id, '1A');
   assertEq('group1 has no hop', FLIGHTS[2].group, 1);
@@ -751,7 +769,7 @@ function init(){
   document.getElementById('flightSelect').addEventListener('change', updateBudget);
   document.getElementById('tahitiSelect').addEventListener('change', updateBudget);
   document.getElementById('extraHop').addEventListener('change', updateBudget);
-  document.getElementById('caCheap').addEventListener('change', updateBudget);
+  document.getElementById('caMode').addEventListener('change', updateBudget);
   document.getElementById('bufferNight').addEventListener('change', updateBudget);
   document.querySelectorAll('input[name="bbhotel"]').forEach(r=>r.addEventListener('change', updateBudget));
   ACTIVITIES.forEach(a=>{
