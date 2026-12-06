@@ -849,12 +849,12 @@ function selfTest(){
   assertEq('sakhi stops count', SAKHI_STOPS.length, 6);
   // Default picks (highest score per stop): Simpson(8) + Fess Parker(9) + Post Ranch(9) + Villa Mara(9) + Kenwood(8) + Drisco(9)
   const defaultSakhiCost = 1561 + 3030 + (8490*2) + 3193 + (1843*2) + (2751*2);
-  const prevCAMode = document.getElementById('caMode').value;
+  const prevCAModeForSakhiTest = document.getElementById('caMode').value;
   document.getElementById('caMode').value = 'sakhi';
   updateBudget();
   const sakhiTotal = computeCAHotelCost(0, 'sakhi').total;
   assertEq('sakhi default picks total', sakhiTotal, defaultSakhiCost);
-  document.getElementById('caMode').value = prevCAMode;
+  document.getElementById('caMode').value = prevCAModeForSakhiTest;
   updateBudget();
 
   console.log('selfTest results:', results);
