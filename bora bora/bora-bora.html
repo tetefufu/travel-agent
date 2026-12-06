@@ -170,9 +170,11 @@
         <select id="caMode">
           <option value="lux">Luxury picks — researched week rates</option>
           <option value="cheap">Cheaper 4.7★+ picks</option>
+          <option value="sakhi">Sakhi's route — SB → Santa Ynez → Big Sur → Carmel → Sonoma → SF</option>
           <option value="skip">Skip California — 0 AED</option>
         </select>
         <div id="caHotels"></div>
+        <div id="sakhiHotels"></div>
         <div class="note" id="caModeNote"></div>
       </details>
     </div>
@@ -255,6 +257,42 @@ const CA_CHEAP_TOTAL = CA_CHEAP_HOTELS.reduce((s,h)=>s+h.nightRate*h.nights, 0);
 const CA_MISC_PER_NIGHT = 1093; // car rental + meals + activities, unchanged methodology from prior estimate, scaled to 10 CA nights
 const CA_ONEWAY_DROPFEE = 735; // AED, ~$200 USD midpoint of $100-300 one-way SF->LA drop fee range (Hertz/Avis/Enterprise, researched Nov 2026) — confirm exact fee with chosen rental company at booking
 const CA_NIGHTS_TOTAL = 10;
+const SAKHI_NIGHTS_TOTAL = 9; // 6 stops: SB(1) + SYV(1) + BigSur(2) + Carmel(1) + Sonoma(2) + SF(2)
+
+const SAKHI_STOPS = [
+  {key:'sb', label:'Santa Barbara'},
+  {key:'syv', label:'Santa Ynez Valley'},
+  {key:'bigsur', label:'Big Sur'},
+  {key:'carmel', label:'Carmel'},
+  {key:'sonoma', label:'Sonoma Valley'},
+  {key:'sf', label:'San Francisco'},
+];
+
+const SAKHI_HOTEL_OPTIONS = [
+  // Santa Barbara
+  {stop:'sb', key:'simpson', name:'Simpson House Inn', nights:1, rate:1561, ta:'4.8★', taCount:1013, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g33045-d113965-Reviews-Simpson_House_Inn-Santa_Barbara_California.html', estimated:true},
+  {stop:'sb', key:'californian', name:'Hotel Californian', nights:1, rate:2238, ta:'4.2★', taCount:1181, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g33045-d12406533-Reviews-Hotel_Californian-Santa_Barbara_California.html', estimated:false},
+  // Santa Ynez Valley
+  {stop:'syv', key:'fessparker', name:'Fess Parker Wine Country Inn', nights:1, rate:3030, ta:'4.7★', taCount:678, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32660-d190268-Reviews-Fess_Parker_Wine_Country_Inn-Los_Olivos_California.html', estimated:false},
+  {stop:'syv', key:'mattei', name:"The Inn at Mattei's Tavern", nights:1, rate:5025, ta:'4.7★', taCount:241, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32660-d23787174-Reviews-The_Inn_at_Mattei_s_Tavern-Los_Olivos_California.html', estimated:false},
+  // Big Sur
+  {stop:'bigsur', key:'postranch', name:'Post Ranch Inn', nights:2, rate:8490, ta:'4.7★', taCount:1983, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d261216-Reviews-Post_Ranch_Inn-Big_Sur_California.html', estimated:false},
+  {stop:'bigsur', key:'alila', name:'Alila Ventana Big Sur', nights:2, rate:10374, ta:'4.4★', taCount:1373, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d143905-Reviews-Alila_Ventana_Big_Sur-Big_Sur_California.html', estimated:false},
+  {stop:'bigsur', key:'glenoaks', name:'Glen Oaks Big Sur', nights:2, rate:1585, ta:'4.6★', taCount:1590, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d268573-Reviews-Glen_Oaks_Big_Sur-Big_Sur_California.html', estimated:false},
+  // Carmel
+  {stop:'carmel', key:'villamara', name:'Villa Mara Carmel', nights:1, rate:3193, ta:'4.9★', taCount:173, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d113652-Reviews-Villa_Mara_Carmel-Carmel_Monterey_County_California.html', estimated:false},
+  {stop:'carmel', key:'auberge', name:"L'Auberge Carmel", nights:1, rate:3175, ta:'4.2★', taCount:543, score:5, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d124647-Reviews-L_Auberge_Carmel-Carmel_Monterey_County_California.html', estimated:false},
+  {stop:'carmel', key:'stilwell', name:'Stilwell Hotel', nights:1, rate:2466, ta:'4.7★', taCount:165, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d248037-Reviews-Stilwell_Hotel-Carmel_Monterey_County_California.html', estimated:false},
+  // Sonoma Valley
+  {stop:'sonoma', key:'kenwood', name:'Kenwood Inn & Spa', nights:2, rate:1843, ta:'4.6★', taCount:833, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g32554-d112442-Reviews-Kenwood_Inn_and_Spa-Kenwood_Sonoma_County_California.html', estimated:false},
+  {stop:'sonoma', key:'macarthur', name:'MacArthur Place Hotel & Spa', nights:2, rate:3872, ta:'4.6★', taCount:1350, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g33107-d117820-Reviews-Macarthur_Place_Hotel_Spa-Sonoma_Sonoma_County_California.html', estimated:false},
+  {stop:'sonoma', key:'gaige', name:'Gaige House', nights:2, rate:1570, ta:'4.5★', taCount:692, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g32429-d73538-Reviews-Gaige_House-Glen_Ellen_Sonoma_County_California.html', estimated:false},
+  // San Francisco
+  {stop:'sf', key:'drisco', name:'Hotel Drisco', nights:2, rate:2751, ta:'4.8★', taCount:1917, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d80983-Reviews-Hotel_Drisco_Pacific_Heights-San_Francisco_California.html', estimated:false},
+  {stop:'sf', key:'1hotel', name:'1 Hotel San Francisco', nights:2, rate:2828, ta:'4.8★', taCount:982, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d506418-Reviews-1_Hotel_San_Francisco-San_Francisco_California.html', estimated:false},
+  {stop:'sf', key:'kabuki', name:'Hotel Kabuki', nights:2, rate:1212, ta:'4.2★', taCount:1102, score:5, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d113923-Reviews-Hotel_Kabuki_JDV_by_Hyatt-San_Francisco_California.html', estimated:false},
+];
+
 const BB_NIGHTS = 5;
 const BB_MEALS_EST = 6881; // fixed resort/fine dining estimate for 5 nights, unchanged from prior research
 const WESTIN_SPLIT_TRANSFER = 600; // unconfirmed resort-to-resort transfer estimate
@@ -493,6 +531,29 @@ function populateCAHotels(){
   `).join('');
 }
 
+function populateSakhiHotels(){
+  const el = document.getElementById('sakhiHotels');
+  let html = '';
+  SAKHI_STOPS.forEach(stop=>{
+    const optionsForStop = SAKHI_HOTEL_OPTIONS.filter(h=>h.stop===stop.key);
+    // Find default: highest score for this stop
+    const defaultIdx = optionsForStop.reduce((best, curr, i, arr)=>{
+      return curr.score > arr[best].score ? i : best;
+    }, 0);
+    html += `<div class="loc-hd">${stop.label}</div>`;
+    optionsForStop.forEach((h, i)=>{
+      html += `
+        <label class="opt-row" data-sakhi-hotel="${h.key}" data-stop="${stop.key}">
+          <input type="radio" name="sakhi-${stop.key}" value="${h.key}" ${i===defaultIdx?'checked':''}>
+          <span class="oname">${h.name}<span class="opt-sub" id="sakhi-sub-${h.key}">${h.ta} (${h.taCount.toLocaleString()} reviews) • Score ${h.score}/10 — ${h.nights} night${h.nights>1?'s':''}</span></span>
+          <span class="oprice" id="sakhi-${h.key}">—</span>
+        </label>
+      `;
+    });
+  });
+  el.innerHTML = html;
+}
+
 const RETURN_HUB = {1:'LAX', 2:'SFO', 3:'LAX'};
 
 function renderItinerary(weekIso, family, bufferNight){
@@ -568,27 +629,45 @@ function computeActivitiesCost(){
 function computeCAHotelCost(weekIdx, caMode){
   let total = 0;
   let anyEstimated = false;
-  CA_HOTELS.forEach(h=>{
-    const nameCell = document.getElementById('can-'+h.key);
-    const cell = document.getElementById('cah-'+h.key);
-    if(caMode === 'skip'){
-      if(nameCell){ nameCell.textContent = h.name; nameCell.href = h.url; }
-      if(cell) cell.textContent = '0 AED — skipped';
-    } else if(caMode === 'cheap'){
-      const ch = CA_CHEAP_HOTELS.find(c=>c.key===h.key);
-      const cost = ch.nightRate * ch.nights;
-      total += cost;
-      if(nameCell){ nameCell.textContent = ch.name; nameCell.href = ch.url; }
-      if(cell) cell.textContent = cost.toLocaleString() + ' AED';
-    } else {
-      const r = getCARate(weekIdx, h.key);
-      const cost = r.value * h.nights;
-      total += cost;
-      if(r.estimated) anyEstimated = true;
-      if(nameCell){ nameCell.textContent = h.name; nameCell.href = h.url; }
-      if(cell) cell.textContent = cost.toLocaleString() + ' AED' + (r.estimated?' ★':'');
-    }
-  });
+  if(caMode === 'sakhi'){
+    // For Sakhi route: read selected hotel per stop, compute cost
+    SAKHI_STOPS.forEach(stop=>{
+      const checked = document.querySelector(`input[name="sakhi-${stop.key}"]:checked`);
+      if(checked){
+        const selectedKey = checked.value;
+        const h = SAKHI_HOTEL_OPTIONS.find(opt=>opt.key===selectedKey);
+        if(h){
+          const cost = h.rate * h.nights;
+          total += cost;
+          const cell = document.getElementById('sakhi-'+h.key);
+          if(cell) cell.textContent = cost.toLocaleString() + ' AED' + (h.estimated?' ★':'');
+          if(h.estimated) anyEstimated = true;
+        }
+      }
+    });
+  } else {
+    CA_HOTELS.forEach(h=>{
+      const nameCell = document.getElementById('can-'+h.key);
+      const cell = document.getElementById('cah-'+h.key);
+      if(caMode === 'skip'){
+        if(nameCell){ nameCell.textContent = h.name; nameCell.href = h.url; }
+        if(cell) cell.textContent = '0 AED — skipped';
+      } else if(caMode === 'cheap'){
+        const ch = CA_CHEAP_HOTELS.find(c=>c.key===h.key);
+        const cost = ch.nightRate * ch.nights;
+        total += cost;
+        if(nameCell){ nameCell.textContent = ch.name; nameCell.href = ch.url; }
+        if(cell) cell.textContent = cost.toLocaleString() + ' AED';
+      } else {
+        const r = getCARate(weekIdx, h.key);
+        const cost = r.value * h.nights;
+        total += cost;
+        if(r.estimated) anyEstimated = true;
+        if(nameCell){ nameCell.textContent = h.name; nameCell.href = h.url; }
+        if(cell) cell.textContent = cost.toLocaleString() + ' AED' + (r.estimated?' ★':'');
+      }
+    });
+  }
   return {total, anyEstimated};
 }
 
@@ -657,26 +736,34 @@ function updateBudget(){
   const caMode = document.getElementById('caMode').value;
   const skipCA = caMode === 'skip';
   const useCACheap = caMode === 'cheap';
+  const useSakhi = caMode === 'sakhi';
   const ca = computeCAHotelCost(weekIdx, caMode);
   const caHotelTotal = ca.total;
-  document.getElementById('c-cahotel').textContent = caHotelTotal.toLocaleString() + ' AED' + (caMode==='lux' && ca.anyEstimated?' ★':'');
+  document.getElementById('caHotels').style.display = useSakhi ? 'none' : '';
+  document.getElementById('sakhiHotels').style.display = useSakhi ? '' : 'none';
+  document.getElementById('c-cahotel').textContent = caHotelTotal.toLocaleString() + ' AED' + ((caMode==='lux' || caMode==='sakhi') && ca.anyEstimated?' ★':'');
   document.getElementById('caModeNote').textContent = skipCA
     ? 'California hotels, car rental, meals, activities and buffer night all set to 0 AED. The flight option above still routes via California — no verified direct DXB↔Bora Bora fare exists in this repo yet, so the flight line is unchanged.'
-    : useCACheap
-      ? 'Cheaper picks total ' + CA_CHEAP_TOTAL.toLocaleString() + ' AED: ' + CA_CHEAP_HOTELS.map(h=>h.name).join(' · ')
-      : '';
+    : useSakhi
+      ? 'Sakhi\'s route: 6 stops, 9 nights (Santa Barbara + Santa Ynez Valley + Big Sur + Carmel + Sonoma Valley + San Francisco). Prices are fixed-date research for early May 2027, not week-dependent. ⚠️ The day-by-day itinerary above still shows the standard California route — this hotel-cost section swaps the route layout only. Itinerary rewrite for the alternate 6-stop/9-night routing is a separate task.'
+      : useCACheap
+        ? 'Cheaper picks total ' + CA_CHEAP_TOTAL.toLocaleString() + ' AED: ' + CA_CHEAP_HOTELS.map(h=>h.name).join(' · ')
+        : '';
 
   // buffer night — one extra hub-city hotel night, same rate source (cheap toggle aware)
   const hub = RETURN_HUB[flight.group];
   const hubKey = hub === 'LAX' ? 'la' : 'sf';
-  const hubNightRate = useCACheap
-    ? CA_CHEAP_HOTELS.find(h=>h.key===hubKey).nightRate
-    : getCARate(weekIdx, hubKey).value;
+  const hubNightRate = useSakhi
+    ? SAKHI_HOTEL_OPTIONS.find(h=>h.stop===hubKey)?.rate || 0
+    : useCACheap
+      ? CA_CHEAP_HOTELS.find(h=>h.key===hubKey).nightRate
+      : getCARate(weekIdx, hubKey).value;
   document.getElementById('bufferNightPrice').textContent = skipCA ? '0 AED — skipped' : hubNightRate.toLocaleString() + ' AED (' + hub + ')';
   const bufferCost = (bufferNight && !skipCA) ? hubNightRate : 0;
 
   // CA misc (car rental + meals + activities, plus the one-way SF->LA rental drop fee)
-  const caMisc = skipCA ? 0 : Math.round(CA_MISC_PER_NIGHT * CA_NIGHTS_TOTAL) + CA_ONEWAY_DROPFEE;
+  const caNights = useSakhi ? SAKHI_NIGHTS_TOTAL : CA_NIGHTS_TOTAL;
+  const caMisc = skipCA ? 0 : Math.round(CA_MISC_PER_NIGHT * caNights) + CA_ONEWAY_DROPFEE;
   document.getElementById('c-camisc').textContent = caMisc.toLocaleString() + ' AED';
 
   // total
@@ -752,6 +839,20 @@ function selfTest(){
   assertEq('buffer night adds day 18', itinHtml.includes('D18'), true);
   assertEq('buffer night day18 text', itinHtml.includes('LAX → Dubai'), true);
   updateBudget(); // restore itinerary DOM to the real current selections after the probe above
+
+  // Sakhi route tests
+  assertEq('sakhi nights total', SAKHI_NIGHTS_TOTAL, 9);
+  assertEq('sakhi stops count', SAKHI_STOPS.length, 6);
+  // Default picks (highest score per stop): Simpson(8) + Fess Parker(9) + Post Ranch(9) + Villa Mara(9) + Kenwood(8) + Drisco(9)
+  const defaultSakhiCost = 1561 + 3030 + (8490*2) + 3193 + (1843*2) + (2751*2);
+  const prevCAMode = document.getElementById('caMode').value;
+  document.getElementById('caMode').value = 'sakhi';
+  updateBudget();
+  const sakhiTotal = computeCAHotelCost(0, 'sakhi').total;
+  assertEq('sakhi default picks total', sakhiTotal, defaultSakhiCost);
+  document.getElementById('caMode').value = prevCAMode;
+  updateBudget();
+
   console.log('selfTest results:', results);
   const failed = results.filter(r=>!r.pass);
   console.log(failed.length===0 ? `selfTest: all ${results.length} checks passed` : `selfTest: ${failed.length}/${results.length} FAILED`);
@@ -766,6 +867,7 @@ function init(){
   populateBBHotels();
   populateActivities();
   populateCAHotels();
+  populateSakhiHotels();
 
   document.getElementById('weekSelect').addEventListener('change', updateBudget);
   document.getElementById('flightSelect').addEventListener('change', updateBudget);
@@ -776,6 +878,12 @@ function init(){
   document.querySelectorAll('input[name="bbhotel"]').forEach(r=>r.addEventListener('change', updateBudget));
   ACTIVITIES.forEach(a=>{
     document.getElementById('act-'+a.id).addEventListener('change', updateBudget);
+  });
+  // Sakhi route hotel selections
+  SAKHI_STOPS.forEach(stop=>{
+    document.querySelectorAll(`input[name="sakhi-${stop.key}"]`).forEach(r=>{
+      r.addEventListener('change', updateBudget);
+    });
   });
 
   updateBudget();
