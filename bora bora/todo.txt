@@ -1,3 +1,30 @@
+Dubai leg:
+
+Figure out which of options with 1 stop is effective the same as direct
+e.g. leaving slightly earlier in Dubai arriving around the same time in California 
+No holiday time lost 
+
+For each flight add departure time and date in csv
+
+Find best combinations of 1 stop PE dxb legs both ways; you have to take into account price and travel time comparison to direct 
+
+
+
+Research ppt bora leg flights for Bora Bora trip
+PPT leg:
+
+Research all combinations
+OUT: Arrive Bora Bora 9th May (anytime, hotel said we can arrive anytime)
+OUT: LAX or SFO
+IN: Leave Bora Bora 14th May (preferably in evening so we spend most time in Bora Bora 
+IN: LAX or SFO
+Keep layover in THT less than 6h. 
+Premium economy only 
+1 stop only
+Output: csv (add to existing if exists)
+
+Before implementing tell me cartesian product of all flights we are potentially researching
+
 - find qatar business flights
 - find economy flights direct
 - find tahiti flights [done 2026-12-04] — see lax-ppt-bob-flights-price-research-2027.csv
@@ -18,3 +45,33 @@ flights: [done 2026-12-04] DXB<>LAX date-flex research (Qatar/Emirates/Turkish, 
 - (not actioned) Turkish Airlines is the cheapest option on every cabin at the exact anchor dates (1→17 May) — worth a deliberate decision on nonstop-Emirates vs cheaper-but-1-stop-Turkish before Phase 7 booking.
 flights: [done 2026-12-04] LAX<>PPT<>BOB date-flex research (Air Tahiti Nui, United, PPT-BOB interisland, ±3 days, 3 cabins) — see lax-ppt-bob-flights-price-research-2027.csv. Air Tahiti Nui nonstop confirmed as the pick over United's one-stop (not meaningfully cheaper/faster). PPT-BOB flight-time options captured both connection days for later comparison against the still-unknown St Regis boat cutoff.
 - (not actioned) Delta/Air France codeshare on the same apparent LAX-PPT flight prices AED 5,098 (PE) / 6,312 (Business) cheaper than Air Tahiti Nui's own ticket — verify with the airline before booking, large enough gap to double-check.
+
+
+
+
+- flights research - the/fri/direct deb to sfo and Dubai to lax 
+>>> chatgpt research - feed in info on plans and ask about risks southbound vs northbound and any risks re haven't thought to 
+
+- where is lake tahoe 
+
+- road trip us so that we know how many days to spend in lax on way back 
+- 2 nights in SF
+- 3 nights on the road between LA and SF
+- 4 nights in LA 
+- SAKHI: check California hotels 
+- check if we can book sfo to bora and bora to lax - yes --- 27k total premium economy 
+- change itenerary to 1 may 
+- preview book dxb<>lax
+- preview book lax<>BBO
+
+- research Sakhi route /Users/sakhibellot/projects/travel-agent/bora bora/updates-2026-12/sakhi route.txt
+- for all hotels find
+  - cost per night during stay 
+  - reviews on trip advisor 
+  - trip advisor urls 
+  - any other info as other California hotel options 
+Output:csv
+- does Sakhi route change flights at all 
+- does Sakhi route change California hotel budget at all 
+- add an option to in California hotel section that has this new route 
+- can we reverse this route and do it north to south 
