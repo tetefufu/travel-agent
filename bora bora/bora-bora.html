@@ -753,11 +753,15 @@ function updateBudget(){
   // buffer night — one extra hub-city hotel night, same rate source (cheap toggle aware)
   const hub = RETURN_HUB[flight.group];
   const hubKey = hub === 'LAX' ? 'la' : 'sf';
-  const hubNightRate = useSakhi
-    ? SAKHI_HOTEL_OPTIONS.find(h=>h.stop===hubKey)?.rate || 0
-    : useCACheap
-      ? CA_CHEAP_HOTELS.find(h=>h.key===hubKey).nightRate
-      : getCARate(weekIdx, hubKey).value;
+  let hubNightRate = 0;
+  if(useSakhi){
+    const sakhiHotel = SAKHI_HOTEL_OPTIONS.find(h=>h.stop===hubKey);
+    hubNightRate = sakhiHotel ? sakhiHotel.rate : 0;
+  } else if(useCACheap){
+    hubNightRate = CA_CHEAP_HOTELS.find(h=>h.key===hubKey).nightRate;
+  } else {
+    hubNightRate = getCARate(weekIdx, hubKey).value;
+  }
   document.getElementById('bufferNightPrice').textContent = skipCA ? '0 AED — skipped' : hubNightRate.toLocaleString() + ' AED (' + hub + ')';
   const bufferCost = (bufferNight && !skipCA) ? hubNightRate : 0;
 
