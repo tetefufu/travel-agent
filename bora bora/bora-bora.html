@@ -172,7 +172,7 @@
         <select id="caMode">
           <option value="lux">Luxury picks — researched week rates</option>
           <option value="cheap">Cheaper 4.7★+ picks</option>
-          <option value="sakhi">Sakhi's route — SB → Santa Ynez → Big Sur → Carmel → Sonoma → SF</option>
+          <option value="sakhi" selected>Sakhi's route — SB → Santa Ynez → Big Sur → Carmel → Sonoma → SF</option>
           <option value="skip">Skip California — 0 AED</option>
         </select>
         <div id="caHotels"></div>
@@ -323,6 +323,14 @@ const TAHITI_OPTIONS = [
   {id:'atn-c', cabin:'Business', label:'Business — Air Tahiti Nui Poerava (default)', total:23804*2+PPT_BOB_RT_2PAX},
   {id:'af-c', cabin:'Business', label:'Business — Delta/Air France codeshare ⚡ AED 6,312pp cheaper, same flight — verify before booking', total:17492*2+PPT_BOB_RT_2PAX},
   {id:'ua-c', cabin:'Business', label:'Business — United, 1 stop SFO, mixed cabin (not a true Business product)', total:18100*2+PPT_BOB_RT_2PAX},
+  // BOOKED 2026-12-07, PNR 582PXQ, paid by credit card (no miles). Real bundled itinerary:
+  // TN111 LAX-PPT 8 May 23:00->9 May 04:10 (class A), TN2071 PPT-BOB 9 May 07:00-07:50 (class W),
+  // TN2056 BOB-PPT 14 May 18:45-19:35 (class W), TN8 PPT-LAX 14 May 23:45->15 May 10:35 (class E).
+  // A/W/E are all Premium Economy RBDs for Air Tahiti Nui (confirmed via wheretocredit.com/en/TN)
+  // — not Economy. USD4,298.69pp x 2 = AED31,552 at the project's standard 3.67 rate (see
+  // lax-ppt-bob-flights-price-research-2027.csv). This total already bundles the PPT<>BOB
+  // interisland legs — unlike every row above, do NOT add PPT_BOB_RT_2PAX on top of it.
+  {id:'atn-booked', cabin:'Premium Economy', booked:true, label:'Premium Economy — Air Tahiti Nui (booked round trip incl. BOB legs, 8–15 May) — BOOKED, PNR 582PXQ', total:31552},
 ];
 
 // Flights: bora bora/Flight Leg options.txt, AED total for 2 pax
@@ -373,6 +381,14 @@ const FLIGHTS = [
   {id:'3F-flex', group:3, longhaulOnly:true, label:'Business — Qatar Airways ⚡flex, cheapest return leg — keeps 1 May departure, needs return off 17 May (changes LA post-BB nights)', total:(13675+13385)*2},
   // Turkish Airlines (3T/3U) already prices the anchor dates as the cheapest in the ±3-day window
   // checked — no flex variant, there's nothing to save.
+  // BOOKED 2026-12-07, PNR MSAE8W, Premium Economy, Flex Plus. Open-jaw: EK225 DXB-SFO 1 May
+  // 09:10-14:00 nonstop; EK216 LAX-DXB 18 May 16:40 -> 19 May 19:30 nonstop. Cash paid: Joel
+  // AED12,005 + 17,620 Skywards miles; Sakhi AED12,004 + 17,618 miles — total:24009 is the 2pax
+  // CASH portion only (see dxb-lax-flights-price-research-2027.csv for the full fare breakdown);
+  // the miles are a separate redeemed resource, not folded into this AED total. group:1 (no SFO<->LAX
+  // hop needed, matches the real routing) + longhaulOnly:true (this fare excludes the Tahiti/BOB
+  // leg, so TAHITI_OPTIONS still needs to be added on top at compute time).
+  {id:'EK-booked', group:1, longhaulOnly:true, booked:true, label:'Premium Economy — Emirates (booked: DXB→SFO 1 May, LAX→DXB 18–19 May) — BOOKED, PNR MSAE8W', total:24009},
 ];
 const HOP_COST_PP = 345; // AED, LAX<->SFO one-way economy, real anchor-date (1 May 2027) fare —
 // see bora bora/lax-sfo-flights-price-research-2027.csv, supersedes the old 480 AED flat placeholder
@@ -485,8 +501,9 @@ function populateFlightSelect(){
     const f = FLIGHTS[i];
     return `<option value="${i}">${f.id} — ${f.label} — ${f.total.toLocaleString()} AED</option>`;
   }).join('');
-  const defaultIdx = FLIGHTS.findIndex(f=>f.id==='3F');
-  sel.value = defaultIdx !== -1 ? defaultIdx : 0; // default to Qatar 3F, else cheapest
+  const bookedIdx = FLIGHTS.findIndex(f=>f.booked);
+  const defaultIdx = bookedIdx !== -1 ? bookedIdx : FLIGHTS.findIndex(f=>f.id==='3F');
+  sel.value = defaultIdx !== -1 ? defaultIdx : 0; // default to the booked flight, else Qatar 3F, else cheapest
 }
 
 function populateTahitiSelect(){
@@ -496,9 +513,11 @@ function populateTahitiSelect(){
     const t = TAHITI_OPTIONS[i];
     return `<option value="${i}">${t.cabin} — ${t.label.replace(/^[^—]+— /,'')} — ${t.total.toLocaleString()} AED</option>`;
   }).join('');
-  // default to Air Tahiti Nui Economy — matches the existing convention that Business-cabin DXB<>LAX
-  // picks still pair with Economy Tahiti legs; only the Premium Economy flight option starts on PE.
-  sel.value = TAHITI_OPTIONS.findIndex(t=>t.id==='atn-y');
+  // default to the booked Air Tahiti Nui fare if present, else Economy — matches the existing
+  // convention that Business-cabin DXB<>LAX picks still pair with Economy Tahiti legs; only the
+  // Premium Economy flight option starts on PE.
+  const bookedIdx = TAHITI_OPTIONS.findIndex(t=>t.booked);
+  sel.value = bookedIdx !== -1 ? bookedIdx : TAHITI_OPTIONS.findIndex(t=>t.id==='atn-y');
 }
 
 function populateBBHotels(){
@@ -538,9 +557,9 @@ function populateSakhiHotels(){
   let html = '';
   SAKHI_STOPS.forEach(stop=>{
     const optionsForStop = SAKHI_HOTEL_OPTIONS.filter(h=>h.stop===stop.key);
-    // Find default: highest score for this stop
+    // Find default: cheapest rate for this stop
     const defaultIdx = optionsForStop.reduce((best, curr, i, arr)=>{
-      return curr.score > arr[best].score ? i : best;
+      return curr.rate < arr[best].rate ? i : best;
     }, 0);
     html += `<div class="loc-hd">${stop.label}</div>`;
     optionsForStop.forEach((h, i)=>{
@@ -849,8 +868,8 @@ function selfTest(){
   // Sakhi route tests
   assertEq('sakhi nights total', SAKHI_NIGHTS_TOTAL, 9);
   assertEq('sakhi stops count', SAKHI_STOPS.length, 6);
-  // Default picks (highest score per stop): Simpson(8) + Fess Parker(9) + Post Ranch(9) + Villa Mara(9) + Kenwood(8) + Drisco(9)
-  const defaultSakhiCost = 1561 + 3030 + (8490*2) + 3193 + (1843*2) + (2751*2);
+  // Default picks (cheapest rate per stop): Simpson(1561) + Fess Parker(3030) + Glen Oaks(1585x2) + Stilwell(2466) + Gaige House(1570x2) + Kabuki(1212x2)
+  const defaultSakhiCost = 1561 + 3030 + (1585*2) + 2466 + (1570*2) + (1212*2);
   const prevCAModeForSakhiTest = document.getElementById('caMode').value;
   document.getElementById('caMode').value = 'sakhi';
   updateBudget();

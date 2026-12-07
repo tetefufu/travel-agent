@@ -1,7 +1,5 @@
-- add links to california hotels [done 2026-12-07] — Sakhi route hotel names now link to TripAdvisor (url already in SAKHI_HOTEL_OPTIONS from the research CSV, just wasn't rendered)
-- use cheapest sakhi iteneraray hotels as default 
-- update booked flights 
-- update iteneraray
+- update iteneraray given sakhi itenerary (you may need to reverse it) and booked flights 
+- 
 
 Dubai leg:
 
@@ -39,7 +37,7 @@ Before implementing tell me cartesian product of all flights we are potentially 
 - website: add new booking
 - do we drive back to sfo/lax (round trip in car) or fly back
 - united have a possible avenue to PPT from LAX (skip a leg)? [done 2026-12-04] — yes, one-stop via SFO, only ~4% cheaper and 3.5h slower than Air Tahiti Nui nonstop; not worth it, see close-out plan Phase 5
-- Actually book flights
+- Actually book flights [done 2026-12-07] — see line 3
 - Actually book hotels in california
 - check if prepaying the St. Regis balance lowers the room cost — email them to ask (fold into the existing late-arrival/rate-discrepancy email, lines 4-5)
 - confirm whether splitting the LA stay into two bookings (1 night pre-BB, 3 nights post-BB) at Waldorf Astoria (or elsewhere) costs more than one continuous stay would have — check before booking
