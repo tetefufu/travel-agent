@@ -1,53 +1,3 @@
-- update iteneraray given sakhi itenerary (you may need to reverse it) and booked flights 
-- 
-
-Dubai leg:
-
-Figure out which of options with 1 stop is effective the same as direct
-e.g. leaving slightly earlier in Dubai arriving around the same time in California 
-No holiday time lost 
-
-For each flight add departure time and date in csv
-
-Find best combinations of 1 stop PE dxb legs both ways; you have to take into account price and travel time comparison to direct 
-
-
-
-Research ppt bora leg flights for Bora Bora trip
-PPT leg:
-
-Research all combinations
-OUT: Arrive Bora Bora 9th May (anytime, hotel said we can arrive anytime)
-OUT: LAX or SFO
-IN: Leave Bora Bora 14th May (preferably in evening so we spend most time in Bora Bora 
-IN: LAX or SFO
-Keep layover in THT less than 6h. 
-Premium economy only 
-1 stop only
-Output: csv (add to existing if exists)
-
-Before implementing tell me cartesian product of all flights we are potentially researching
-
-- find qatar business flights
-- find economy flights direct
-- find tahiti flights [done 2026-12-04] — see lax-ppt-bob-flights-price-research-2027.csv
-- email st regis lates arrival
-- email st regis why is member's rates more expensive than members rates
-- find LAX to SFO flights
-- website: add new booking
-- do we drive back to sfo/lax (round trip in car) or fly back
-- united have a possible avenue to PPT from LAX (skip a leg)? [done 2026-12-04] — yes, one-stop via SFO, only ~4% cheaper and 3.5h slower than Air Tahiti Nui nonstop; not worth it, see close-out plan Phase 5
-- Actually book flights [done 2026-12-07] — see line 3
-- Actually book hotels in california
-- check if prepaying the St. Regis balance lowers the room cost — email them to ask (fold into the existing late-arrival/rate-discrepancy email, lines 4-5)
-- confirm whether splitting the LA stay into two bookings (1 night pre-BB, 3 nights post-BB) at Waldorf Astoria (or elsewhere) costs more than one continuous stay would have — check before booking
-
-flights: [done 2026-09-24] try LAX to SFO — real fare found, ~480 AED pp one-way economy
-flights: [done 2026-12-04] DXB<>LAX date-flex research (Qatar/Emirates/Turkish, ±3 days, 3 cabins) — see research-decisions.md "Round 3" + Flight Leg options.txt 3A/3B/3D/3F/3T/3U. Turkish Airlines undercuts both Emirates and Qatar on every cabin checked.
-- (not actioned) Emirates business class is ~2,500 AED/pp cheaper if the return date shifts off 14/17 May — conflicts with the locked St Regis checkout chain, flagged for awareness only, not changed.
-- (not actioned) Turkish Airlines is the cheapest option on every cabin at the exact anchor dates (1→17 May) — worth a deliberate decision on nonstop-Emirates vs cheaper-but-1-stop-Turkish before Phase 7 booking.
-flights: [done 2026-12-04] LAX<>PPT<>BOB date-flex research (Air Tahiti Nui, United, PPT-BOB interisland, ±3 days, 3 cabins) — see lax-ppt-bob-flights-price-research-2027.csv. Air Tahiti Nui nonstop confirmed as the pick over United's one-stop (not meaningfully cheaper/faster). PPT-BOB flight-time options captured both connection days for later comparison against the still-unknown St Regis boat cutoff.
-- (not actioned) Delta/Air France codeshare on the same apparent LAX-PPT flight prices AED 5,098 (PE) / 6,312 (Business) cheaper than Air Tahiti Nui's own ticket — verify with the airline before booking, large enough gap to double-check.
 
 
 
@@ -78,3 +28,5 @@ Output:csv
 - does Sakhi route change California hotel budget at all 
 - add an option to in California hotel section that has this new route 
 - can we reverse this route and do it north to south 
+
+change this to each day food cost estimate/breakdown: 6,881 AED estimated resort/fine dining for 5 nights — included in total, not itemised above.
