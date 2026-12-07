@@ -32,3 +32,15 @@ syv,"Hotel Corque, A Tribute Portfolio Hotel",1,n/a,4.4,1244,Y,n/a,Y,n/a,n/a,Rej
 syv,Alisal Ranch,1,6675,4.6,513,Y (Preferred Hotels & Resorts),Historic,n/a,"""far too expensive""",One-off,Clears filters but overpriced for this stop
 syv,The Genevieve Hotel,1,1548,4.8,927,N,n/a,Y,no pool,One-off,Gem but no pool
 syv,The Landsby,1,716,4.5,1187,N,Renovated,Y,no pool,One-off,Reject - no pool
+carmel,Carmel Valley Ranch (Unbound Collection by Hyatt) [re-verified 2026-12-07pm],1,2400,4.5,2160,Y,n/a,Y,subpar service (recurring),Structural (borderline),Included - user override on 5x Instagram consensus; rating improved to 4.5 on re-check
+sonoma,Montage Healdsburg,2,2936,4.5,329,Y,n/a,Y,no hot water / low shower pressure,Structural,Included - caveat on recurring hot water complaint
+sonoma,Auberge du Soleil,2,6239,4.7,1190,Y,n/a,N,dated/scratched tub & loose faucet,Structural,Included - iconic; request a recently-renovated room
+carmel,The Lodge at Pebble Beach,1,5505,4.5,594,Y,n/a,N,dated rooms/worn carpet in non-renovated wings,Structural,Included - request Ocean View/refreshed room
+syv,San Ysidro Ranch,1,12090,4.6,572,N,n/a,Y,hot water runs out mid-shower,Structural,Included - caveat on hot water + very high price (highest in CA leg)
+la,The Beverly Hills Hotel,3,5725,4.7,1567,Y,n/a,Mixed,aggressive A/C + small shower in legacy rooms,One-off,Included - iconic Pink Palace pool
+syv,Hotel Ynez,1,1391,4.4,338,N,n/a,Y,value complaints ("nice but pricey"),n/a,Reject - below floor
+la,Shutters on the Beach,3,2661,4.2,2274,Y,n/a,Y,tiny open-plan bathroom/no fan,Structural,Reject - below floor
+sonoma,Senza Hotel,2,2110,4.5,1277,N,n/a,Y,generic motel-style courtyard pool,n/a,Reject - fails style/vibe screen
+sf,The St. Regis San Francisco,2,2936,4.4,1666,Y,n/a,Y,check-in delays/understaffed breakfast,Structural,Reject - below floor
+sf,The Ritz-Carlton San Francisco,2,3131,4.5,1883,Y,n/a,N,dated bathrooms + NO POOL on property,Structural,Reject - no pool (dealbreaker)
+sf,Cavallo Point Lodge (Sausalito),2,2753,4.4,1811,N,n/a,N,no A/C/poor insulation,Structural,Reject - below floor + weak pool (meditation pool only)

@@ -293,6 +293,11 @@ const SAKHI_HOTEL_OPTIONS = [
   // Airbnb houses, not hotels — url/rating are Airbnb's, not TripAdvisor (no TripAdvisor page exists).
   {stop:'sonoma', key:'sonomavista', name:'Sonoma Valley Vacation Home with Seasonal Pool (Airbnb)', nights:2, rate:2378, ta:'4.99★', taCount:277, score:8, url:'https://www.airbnb.com/rooms/2041729', estimated:true},
   {stop:'sonoma', key:'designersonoma', name:'Designer Sonoma Getaway with Pool, Hot Tub & Bocce (Airbnb)', nights:2, rate:4150, ta:'4.95★', taCount:564, score:7, url:'https://www.airbnb.com/rooms/13625550', estimated:true},
+  // Added 2026-12-07pm from Instagram-sourced research (bora bora/hotel-research-2026-12-instagram.md).
+  // Montage: recurring hot-water/low-pressure complaints. Auberge: iconic, but request a renovated room
+  // (some have a dated/scratched tub).
+  {stop:'sonoma', key:'montagehealdsburg', name:'Montage Healdsburg', nights:2, rate:2936, ta:'4.5★', taCount:329, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32482-d21177264-Reviews-Montage_Healdsburg-Healdsburg_Sonoma_County_California.html', estimated:true},
+  {stop:'sonoma', key:'aubergedusoleil', name:'Auberge du Soleil', nights:2, rate:6239, ta:'4.7★', taCount:1190, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32997-d111930-Reviews-Auberge_du_Soleil-Rutherford_Napa_Valley_California.html', estimated:true},
   // Carmel
   {stop:'carmel', key:'villamara', name:'Villa Mara Carmel', nights:1, rate:3193, ta:'4.9★', taCount:173, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d113652-Reviews-Villa_Mara_Carmel-Carmel_Monterey_County_California.html', estimated:false},
   {stop:'carmel', key:'auberge', name:"L'Auberge Carmel", nights:1, rate:3175, ta:'4.2★', taCount:543, score:5, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d124647-Reviews-L_Auberge_Carmel-Carmel_Monterey_County_California.html', estimated:false},
@@ -300,6 +305,14 @@ const SAKHI_HOTEL_OPTIONS = [
   // Added 2026-12-07 after full-round research (bora bora/hotel-research-2026-12.md): clears every
   // filter on the stricter checklist (branded-scale resort, real pool, cheaper than Stilwell).
   {stop:'carmel', key:'quaillodge', name:'The Quail Lodge & Golf Club', nights:1, rate:2046, ta:'4.5★', taCount:1078, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d4079500-Reviews-The_Quail_Lodge-Carmel_Monterey_County_California.html', estimated:true},
+  // Added 2026-12-07pm from Instagram-sourced research (bora bora/hotel-research-2026-12-instagram.md).
+  // Carmel Valley Ranch: 5 independent Instagram mentions, the strongest repeat signal of the whole
+  // sweep. Dec 7 research called it a "near-miss gem" at 4.4★/3,013 reviews w/ a recurring (but
+  // isolated-to-some-staff) service complaint; re-checked today at 4.5★/~2,160 reviews. Included either
+  // way per explicit user override. Pebble Beach: iconic, but standard rooms skew dated — request Ocean
+  // View/refreshed room.
+  {stop:'carmel', key:'carmelvalleyranch', name:'Carmel Valley Ranch (Unbound Collection by Hyatt)', nights:1, rate:2400, ta:'4.5★', taCount:2160, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d76387-Reviews-Carmel_Valley_Ranch_The_Unbound_Collection_by_Hyatt-Carmel_Monterey_County_California.html', estimated:true},
+  {stop:'carmel', key:'pebblebeach', name:'The Lodge at Pebble Beach', nights:1, rate:5505, ta:'4.5★', taCount:594, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32867-d79250-Reviews-The_Lodge_at_Pebble_Beach-Pebble_Beach_Monterey_County_California.html', estimated:true},
   // Big Sur — trimmed to 1 night (was 2) to fit the real 7-night pre-Bora Bora window
   {stop:'bigsur', key:'postranch', name:'Post Ranch Inn', nights:1, rate:8490, ta:'4.7★', taCount:1983, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d261216-Reviews-Post_Ranch_Inn-Big_Sur_California.html', estimated:false},
   {stop:'bigsur', key:'alila', name:'Alila Ventana Big Sur', nights:1, rate:10374, ta:'4.4★', taCount:1373, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d143905-Reviews-Alila_Ventana_Big_Sur-Big_Sur_California.html', estimated:false},
@@ -310,6 +323,11 @@ const SAKHI_HOTEL_OPTIONS = [
   // Santa Ynez Valley
   {stop:'syv', key:'fessparker', name:'Fess Parker Wine Country Inn', nights:1, rate:3030, ta:'4.7★', taCount:678, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32660-d190268-Reviews-Fess_Parker_Wine_Country_Inn-Los_Olivos_California.html', estimated:false},
   {stop:'syv', key:'mattei', name:"The Inn at Mattei's Tavern", nights:1, rate:5025, ta:'4.7★', taCount:241, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32660-d23787174-Reviews-The_Inn_at_Mattei_s_Tavern-Los_Olivos_California.html', estimated:false},
+  // Added 2026-12-07pm from Instagram-sourced research (bora bora/hotel-research-2026-12-instagram.md).
+  // San Ysidro Ranch (Montecito, not Los Olivos): by far the most expensive hotel in the whole CA leg
+  // (next-highest is Alila Ventana Big Sur at 10,374) and has a recurring "hot water runs out mid-shower"
+  // complaint — a flag your own checklist calls structural. Weigh carefully before picking.
+  {stop:'syv', key:'sanysidroranch', name:'San Ysidro Ranch (Montecito)', nights:1, rate:12090, ta:'4.6★', taCount:572, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g33045-d81955-Reviews-San_Ysidro_Ranch-Santa_Barbara_California.html', estimated:true},
   // Los Angeles — new stop for the 3-night post-Bora Bora return gap (land LAX 15 May, fly home 18 May).
   // Rates reused from CA_HOTELS/CA_CHEAP_HOTELS' existing 'la' picks rather than new research.
   {stop:'la', key:'waldorf', name:'Waldorf Astoria Beverly Hills', nights:3, rate:4712, ta:'4.5★', taCount:987, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g32070-d11707873-Reviews-Waldorf_Astoria_Beverly_Hills-Beverly_Hills_California.html', estimated:false},
@@ -317,6 +335,10 @@ const SAKHI_HOTEL_OPTIONS = [
   // Added 2026-12-07 after LA pilot research (bora bora/hotel-research-2026-12-la-pilot.md): rooftop pool,
   // Hollywood building character — the pick that passed the style/vibe screen Sheraton Universal failed.
   {stop:'la', key:'everly', name:'Kimpton Everly Hotel', nights:3, rate:1285, ta:'4.6★', taCount:1143, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32655-d12227029-Reviews-Kimpton_Everly_Hotel-Los_Angeles_California.html', estimated:false},
+  // Added 2026-12-07pm from Instagram-sourced research (bora bora/hotel-research-2026-12-instagram.md).
+  // The "Pink Palace" — iconic striped-cabana pool. Bathroom condition varies by room tier (renovated
+  // bungalow suites vs. older legacy rooms) — confirm which tier before booking.
+  {stop:'la', key:'beverlyhillshotel', name:'The Beverly Hills Hotel', nights:3, rate:5725, ta:'4.7★', taCount:1567, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32070-d76093-Reviews-The_Beverly_Hills_Hotel-Beverly_Hills_California.html', estimated:true},
 ];
 
 const BB_NIGHTS = 5;
