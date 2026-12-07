@@ -298,8 +298,11 @@ const SAKHI_HOTEL_OPTIONS = [
   {stop:'syv', key:'mattei', name:"The Inn at Mattei's Tavern", nights:1, rate:5025, ta:'4.7★', taCount:241, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32660-d23787174-Reviews-The_Inn_at_Mattei_s_Tavern-Los_Olivos_California.html', estimated:false},
   // Los Angeles — new stop for the 3-night post-Bora Bora return gap (land LAX 15 May, fly home 18 May).
   // Rates reused from CA_HOTELS/CA_CHEAP_HOTELS' existing 'la' picks rather than new research.
-  {stop:'la', key:'waldorf', name:'Waldorf Astoria Beverly Hills', nights:3, rate:4712, ta:'4.7★', taCount:1357, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g32070-d11707873-Reviews-Waldorf_Astoria_Beverly_Hills-Beverly_Hills_California.html', estimated:false},
-  {stop:'la', key:'montrose', name:'Montrose at Beverly Hills, West Hollywood', nights:3, rate:1117, ta:'4.7★', taCount:1357, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g33252-d82586-Reviews-Montrose_at_Beverly_Hills-West_Hollywood_California.html', estimated:false},
+  {stop:'la', key:'waldorf', name:'Waldorf Astoria Beverly Hills', nights:3, rate:4712, ta:'4.5★', taCount:987, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g32070-d11707873-Reviews-Waldorf_Astoria_Beverly_Hills-Beverly_Hills_California.html', estimated:false},
+  {stop:'la', key:'montrose', name:'Montrose at Beverly Hills, West Hollywood', nights:3, rate:1117, ta:'4.7★', taCount:1432, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g33252-d82586-Reviews-Montrose_at_Beverly_Hills-West_Hollywood_California.html', estimated:false},
+  // Added 2026-12-07 after LA pilot research (bora bora/hotel-research-2026-12-la-pilot.md): rooftop pool,
+  // Hollywood building character — the pick that passed the style/vibe screen Sheraton Universal failed.
+  {stop:'la', key:'everly', name:'Kimpton Everly Hotel', nights:3, rate:1285, ta:'4.6★', taCount:1143, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32655-d12227029-Reviews-Kimpton_Everly_Hotel-Los_Angeles_California.html', estimated:false},
 ];
 
 const BB_NIGHTS = 5;
@@ -567,7 +570,7 @@ function populateActivities(){
       <span class="oname">${a.name}</span>
       <span class="oprice">${a.price.toLocaleString()} AED</span>
     </label>
-  `).join('') + `<div class="note">+ ${BB_MEALS_EST.toLocaleString()} AED estimated resort/fine dining for 5 nights — included in total, not itemised above.</div>`;
+  `).join('') + `<div class="note">+ ${BB_MEALS_EST.toLocaleString()} AED estimated dining for ${BB_NIGHTS} nights (≈${Math.round(BB_MEALS_EST/BB_NIGHTS).toLocaleString()} AED/day for lunch + dinner — breakfast is already included in the St. Regis rate) — included in total, not itemised above.</div>`;
 }
 
 function populateCAHotels(){
@@ -691,17 +694,19 @@ function computeCAHotelCost(weekIdx, caMode){
   let total = 0;
   let anyEstimated = false;
   if(caMode === 'sakhi'){
-    // For Sakhi route: read selected hotel per stop, compute cost
+    // Show every option's price always, not just the selected one; only the checked
+    // radio per stop counts toward the running total.
+    SAKHI_HOTEL_OPTIONS.forEach(h=>{
+      const cost = h.rate * h.nights;
+      const cell = document.getElementById('sakhi-'+h.key);
+      if(cell) cell.textContent = cost.toLocaleString() + ' AED' + (h.estimated?' ★':'');
+    });
     SAKHI_STOPS.forEach(stop=>{
       const checked = document.querySelector(`input[name="sakhi-${stop.key}"]:checked`);
       if(checked){
-        const selectedKey = checked.value;
-        const h = SAKHI_HOTEL_OPTIONS.find(opt=>opt.key===selectedKey);
+        const h = SAKHI_HOTEL_OPTIONS.find(opt=>opt.key===checked.value);
         if(h){
-          const cost = h.rate * h.nights;
-          total += cost;
-          const cell = document.getElementById('sakhi-'+h.key);
-          if(cell) cell.textContent = cost.toLocaleString() + ' AED' + (h.estimated?' ★':'');
+          total += h.rate * h.nights;
           if(h.estimated) anyEstimated = true;
         }
       }
@@ -806,7 +811,7 @@ function updateBudget(){
   document.getElementById('caModeNote').textContent = skipCA
     ? 'California hotels, car rental, meals, activities and buffer night all set to 0 AED. The flight option above still routes via California — no verified direct DXB↔Bora Bora fare exists in this repo yet, so the flight line is unchanged.'
     : useSakhi
-      ? 'Sakhi\'s route, reversed to match the booked flights: San Francisco → Sonoma Valley → Carmel → Big Sur → Santa Ynez Valley (7 nights, pre-Bora Bora), then Los Angeles (3 nights, post-Bora Bora return gap before the 18 May flight home) — 6 stops, 10 nights total. Santa Barbara is no longer a paid night; it\'s an optional day trip during the LA stay. Prices are fixed-date research for early May 2027, not week-dependent.'
+      ? ''
       : useCACheap
         ? 'Cheaper picks total ' + CA_CHEAP_TOTAL.toLocaleString() + ' AED: ' + CA_CHEAP_HOTELS.map(h=>h.name).join(' · ')
         : '';

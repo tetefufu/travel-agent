@@ -98,3 +98,21 @@ Hotel, Month, Month_Num, Avg_Nightly_USD, Avg_Nightly_AED, Season, Notes
 - Seasonal CSV must show a clear price curve — flag the cheapest month and the peak month explicitly in Notes
 - Scraping scripts must include polite delays (5–10s random) and a realistic User-Agent header
 - Note data vintage in the CSV filename or a comment row if prices are more than 3 months old
+
+## Hotel Research 
+
+- limit to budget, and also slightly above if value is good
+- check bathroom photos: should be modern bathroom
+- tripadvisor reviews should be high in quantity
+- tripadvisor reviews should be 4.5 and above 
+- find the lowest tripadvisor reviews and check if they are one-off problems, or genuine problems with hotel:
+ - eg: hot water, a/c, bed bugs, poor service, food poor: avoid
+ - eg: one-off complaint re late checkout, their baby, special arrangement: still ok 
+- prefer newer hotels 
+- prefer larger hotels rather small boutique hotels with limited facilities 
+- prefer branded hotels to one offs
+- find gems: hotels with a good price and great reveiws (eg 4.8+ which doesn't look fake)
+- hotel should look premier/luxury above average
+- hotel should NOT have default sunbeds
+- hotel should look like somewhere elegant stylish people would stay, not average joe 
+- hotel building should have character
