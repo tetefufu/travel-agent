@@ -1,0 +1,34 @@
+Stop,Hotel,Nights,Rate_AED,TripAdvisor_Rating,TripAdvisor_ReviewCount,Branded,Est_Age,Bathroom_Modern,Worst_Review_Theme,Structural_or_OneOff,Verdict
+sf,Hotel Drisco,2,2751,4.8,1917,N,n/a,n/a,not re-audited,n/a,Kept
+sf,1 Hotel San Francisco,2,2828,4.8,982,Y,n/a,n/a,not re-audited,n/a,Kept
+sf,Hotel Kabuki,2,1212,4.2,1102,Y,n/a,n/a,n/a,n/a,Below floor - replace
+sf,Four Seasons Hotel San Francisco,2,2350,4.5,2167,Y,n/a,Y,slow room service / inconsistent housekeeping,One-off,Strong pick - has pool
+sf,Beacon Grand A Union Square Hotel,2,1127,4.5,1315,Y,Historic (renovated),Y,small rooms / some noise,One-off,Cheapest Kabuki replacement - no pool
+sonoma,Kenwood Inn & Spa,2,1843,4.6,833,N,n/a,n/a,not re-audited,n/a,Kept
+sonoma,MacArthur Place Hotel & Spa,2,3872,4.6,1350,N,n/a,n/a,not re-audited,n/a,Kept
+sonoma,Gaige House,2,1570,4.5,692,N,n/a,n/a,not re-audited,n/a,Kept - current cheapest
+sonoma,The Lodge at Sonoma Resort Autograph Collection,2,1578,4.5,417,Y,n/a,N,dated furnishings / aged hot tubs,Structural,Rejected - dated
+sonoma,Sonoma Valley Vacation Home w/ Seasonal Pool (Airbnb),2,2378,4.99,277,N,n/a,Y,none found,n/a,Strong pick
+sonoma,Designer Sonoma Getaway w/ Pool Hot Tub Bocce (Airbnb),2,4150,4.95,564,N,n/a,Y,none found,n/a,Gem flag - splurge
+carmel,Villa Mara Carmel,1,4070,4.9,178,N,n/a,Y,n/a,n/a,Kept
+carmel,Stilwell Hotel,1,2466,4.7,165,N,n/a,Y,not re-audited,n/a,Kept - current cheapest
+carmel,L'Auberge Carmel,1,3175,4.2,543,N,n/a,n/a,n/a,n/a,Below floor - reject
+carmel,Cypress Inn,1,2448,4.4,1862,N,Historic,n/a,n/a,n/a,Reject - below floor
+carmel,Tradewinds Carmel,1,1412,4.5,997,N,n/a,Y,no A/C typical of Carmel,One-off,Reject - no pool
+carmel,Carmel Valley Ranch (Unbound Collection by Hyatt),1,2400,4.4,3013,Y,n/a,Y,subpar service (recurring),Structural (borderline),Near-miss gem
+carmel,The Quail Lodge & Golf Club,1,2046,4.5,1080,N (large golf resort),n/a,Y,isolated plumbing complaint,One-off,Best new candidate
+carmel,Tickle Pink Inn,1,1887,4.8,434,N,Converted 1950s motel,n/a,pool area filthy,One-off,Reject - style + pool cleanliness
+carmel,La Playa Hotel,1,5101,4.3,2171,N,Historic,n/a,suite below average,n/a,Reject - below floor
+bigsur,Post Ranch Inn,1,8470,4.7,1983,N,n/a,Y,not re-audited,n/a,Kept
+bigsur,Alila Ventana Big Sur,1,11188,4.4,1372,Y,n/a,Y,n/a,n/a,Below floor - reject stands
+bigsur,Glen Oaks Big Sur,1,1585,4.6,1590,N,n/a,Y,not re-audited,n/a,Kept - current cheapest
+bigsur,Big Sur Lodge,1,1090,3.8,n/a,N (park concession, larger),n/a,n/a,n/a,n/a,Reject - below floor
+bigsur,Big Sur River Inn,1,1956,4.3,1900,N,n/a,n/a,"""fun place to stop"" - roadside vibe",n/a,Reject - below floor + style
+bigsur,Ragged Point Inn,1,n/a,3.9,872,N,n/a,n/a,rooms only fine due to view,n/a,Reject - below floor
+bigsur,Treebones Resort,1,1200,4.6,1489,N (eco-glamping yurts),n/a,N/A (yurts),none found,n/a,Strong gem - confirm format
+syv,Fess Parker Wine Country Inn,1,3030,4.7,678,N,n/a,n/a,not re-audited,n/a,Kept
+syv,The Inn at Mattei's Tavern,1,5025,4.7,241,Y (Auberge Resorts),Historic,Y,not re-audited,n/a,Kept
+syv,"Hotel Corque, A Tribute Portfolio Hotel",1,n/a,4.4,1244,Y,n/a,Y,n/a,n/a,Reject - below floor
+syv,Alisal Ranch,1,6675,4.6,513,Y (Preferred Hotels & Resorts),Historic,n/a,"""far too expensive""",One-off,Clears filters but overpriced for this stop
+syv,The Genevieve Hotel,1,1548,4.8,927,N,n/a,Y,no pool,One-off,Gem but no pool
+syv,The Landsby,1,716,4.5,1187,N,Renovated,Y,no pool,One-off,Reject - no pool

@@ -281,18 +281,32 @@ const SAKHI_HOTEL_OPTIONS = [
   {stop:'sf', key:'drisco', name:'Hotel Drisco', nights:2, rate:2751, ta:'4.8★', taCount:1917, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d80983-Reviews-Hotel_Drisco_Pacific_Heights-San_Francisco_California.html', estimated:false},
   {stop:'sf', key:'1hotel', name:'1 Hotel San Francisco', nights:2, rate:2828, ta:'4.8★', taCount:982, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d506418-Reviews-1_Hotel_San_Francisco-San_Francisco_California.html', estimated:false},
   {stop:'sf', key:'kabuki', name:'Hotel Kabuki', nights:2, rate:1212, ta:'4.2★', taCount:1102, score:5, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d113923-Reviews-Hotel_Kabuki_JDV_by_Hyatt-San_Francisco_California.html', estimated:false},
+  // Added 2026-12-07 after full-round research (bora bora/hotel-research-2026-12.md): Kabuki (above)
+  // fails the 4.5★ floor on the stricter checklist — these two are its replacements.
+  {stop:'sf', key:'fourseasons', name:'Four Seasons Hotel San Francisco', nights:2, rate:2350, ta:'4.5★', taCount:2167, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d224953-Reviews-Four_Seasons_Hotel_San_Francisco-San_Francisco_California.html', estimated:true},
+  {stop:'sf', key:'beacongrand', name:'Beacon Grand, A Union Square Hotel', nights:2, rate:1127, ta:'4.5★', taCount:1314, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d81377-Reviews-Beacon_Grand_A_Union_Square_Hotel-San_Francisco_California.html', estimated:true},
   // Sonoma Valley
   {stop:'sonoma', key:'kenwood', name:'Kenwood Inn & Spa', nights:2, rate:1843, ta:'4.6★', taCount:833, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g32554-d112442-Reviews-Kenwood_Inn_and_Spa-Kenwood_Sonoma_County_California.html', estimated:false},
   {stop:'sonoma', key:'macarthur', name:'MacArthur Place Hotel & Spa', nights:2, rate:3872, ta:'4.6★', taCount:1350, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g33107-d117820-Reviews-Macarthur_Place_Hotel_Spa-Sonoma_Sonoma_County_California.html', estimated:false},
   {stop:'sonoma', key:'gaige', name:'Gaige House', nights:2, rate:1570, ta:'4.5★', taCount:692, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g32429-d73538-Reviews-Gaige_House-Glen_Ellen_Sonoma_County_California.html', estimated:false},
+  // Added 2026-12-07 after full-round research (bora bora/hotel-research-2026-12.md): design-forward
+  // Airbnb houses, not hotels — url/rating are Airbnb's, not TripAdvisor (no TripAdvisor page exists).
+  {stop:'sonoma', key:'sonomavista', name:'Sonoma Valley Vacation Home with Seasonal Pool (Airbnb)', nights:2, rate:2378, ta:'4.99★', taCount:277, score:8, url:'https://www.airbnb.com/rooms/2041729', estimated:true},
+  {stop:'sonoma', key:'designersonoma', name:'Designer Sonoma Getaway with Pool, Hot Tub & Bocce (Airbnb)', nights:2, rate:4150, ta:'4.95★', taCount:564, score:7, url:'https://www.airbnb.com/rooms/13625550', estimated:true},
   // Carmel
   {stop:'carmel', key:'villamara', name:'Villa Mara Carmel', nights:1, rate:3193, ta:'4.9★', taCount:173, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d113652-Reviews-Villa_Mara_Carmel-Carmel_Monterey_County_California.html', estimated:false},
   {stop:'carmel', key:'auberge', name:"L'Auberge Carmel", nights:1, rate:3175, ta:'4.2★', taCount:543, score:5, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d124647-Reviews-L_Auberge_Carmel-Carmel_Monterey_County_California.html', estimated:false},
   {stop:'carmel', key:'stilwell', name:'Stilwell Hotel', nights:1, rate:2466, ta:'4.7★', taCount:165, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d248037-Reviews-Stilwell_Hotel-Carmel_Monterey_County_California.html', estimated:false},
+  // Added 2026-12-07 after full-round research (bora bora/hotel-research-2026-12.md): clears every
+  // filter on the stricter checklist (branded-scale resort, real pool, cheaper than Stilwell).
+  {stop:'carmel', key:'quaillodge', name:'The Quail Lodge & Golf Club', nights:1, rate:2046, ta:'4.5★', taCount:1078, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d4079500-Reviews-The_Quail_Lodge-Carmel_Monterey_County_California.html', estimated:true},
   // Big Sur — trimmed to 1 night (was 2) to fit the real 7-night pre-Bora Bora window
   {stop:'bigsur', key:'postranch', name:'Post Ranch Inn', nights:1, rate:8490, ta:'4.7★', taCount:1983, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d261216-Reviews-Post_Ranch_Inn-Big_Sur_California.html', estimated:false},
   {stop:'bigsur', key:'alila', name:'Alila Ventana Big Sur', nights:1, rate:10374, ta:'4.4★', taCount:1373, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d143905-Reviews-Alila_Ventana_Big_Sur-Big_Sur_California.html', estimated:false},
   {stop:'bigsur', key:'glenoaks', name:'Glen Oaks Big Sur', nights:1, rate:1585, ta:'4.6★', taCount:1590, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d268573-Reviews-Glen_Oaks_Big_Sur-Big_Sur_California.html', estimated:false},
+  // Added 2026-12-07 after full-round research (bora bora/hotel-research-2026-12.md): #1 of 8 Big Sur
+  // hotels, real pool+hot tub (rare here) — but eco-glamping yurts, not a conventional room, confirm format.
+  {stop:'bigsur', key:'treebones', name:'Treebones Resort', nights:1, rate:1200, ta:'4.6★', taCount:1481, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d543006-Reviews-Treebones_Resort-Big_Sur_California.html', estimated:true},
   // Santa Ynez Valley
   {stop:'syv', key:'fessparker', name:'Fess Parker Wine Country Inn', nights:1, rate:3030, ta:'4.7★', taCount:678, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32660-d190268-Reviews-Fess_Parker_Wine_Country_Inn-Los_Olivos_California.html', estimated:false},
   {stop:'syv', key:'mattei', name:"The Inn at Mattei's Tavern", nights:1, rate:5025, ta:'4.7★', taCount:241, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32660-d23787174-Reviews-The_Inn_at_Mattei_s_Tavern-Los_Olivos_California.html', estimated:false},
