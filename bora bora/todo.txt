@@ -1,12 +1,3 @@
-
-
-
-
-- flights research - the/fri/direct deb to sfo and Dubai to lax 
->>> chatgpt research - feed in info on plans and ask about risks southbound vs northbound and any risks re haven't thought to 
-
-- where is lake tahoe 
-
 - road trip us so that we know how many days to spend in lax on way back 
 - 2 nights in SF
 - 3 nights on the road between LA and SF
@@ -29,4 +20,3 @@ Output:csv
 - add an option to in California hotel section that has this new route 
 - can we reverse this route and do it north to south 
 
-change this to each day food cost estimate/breakdown: 6,881 AED estimated resort/fine dining for 5 nights — included in total, not itemised above.
