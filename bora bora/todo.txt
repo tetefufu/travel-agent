@@ -1,3 +1,8 @@
+- add links to california hotels [done 2026-12-07] — Sakhi route hotel names now link to TripAdvisor (url already in SAKHI_HOTEL_OPTIONS from the research CSV, just wasn't rendered)
+- use cheapest sakhi iteneraray hotels as default 
+- update booked flights 
+- update iteneraray
+
 Dubai leg:
 
 Figure out which of options with 1 stop is effective the same as direct

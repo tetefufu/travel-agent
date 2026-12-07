@@ -67,6 +67,8 @@
   .opt-row:last-child{border-bottom:none;}
   .opt-row input{margin-right:8px; flex:0 0 auto;}
   .opt-row .oname{flex:1;}
+  .opt-row .oname a{color:inherit; text-decoration:underline dotted; text-decoration-color:var(--muted);}
+  .opt-row .oname a:hover{text-decoration-style:solid;}
   .opt-row .oprice{font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--navy); font-weight:600;}
   .opt-row.selected{background:var(--rowalt); border-radius:6px;}
   .opt-sub{display:block; color:var(--muted); font-size:0.85em; font-weight:400;}
@@ -545,7 +547,7 @@ function populateSakhiHotels(){
       html += `
         <label class="opt-row" data-sakhi-hotel="${h.key}" data-stop="${stop.key}">
           <input type="radio" name="sakhi-${stop.key}" value="${h.key}" ${i===defaultIdx?'checked':''}>
-          <span class="oname">${h.name}<span class="opt-sub" id="sakhi-sub-${h.key}">${h.ta} (${h.taCount.toLocaleString()} reviews) • Score ${h.score}/10 — ${h.nights} night${h.nights>1?'s':''}</span></span>
+          <span class="oname"><a href="${h.url}" target="_blank" rel="noopener">${h.name}</a><span class="opt-sub" id="sakhi-sub-${h.key}">${h.ta} (${h.taCount.toLocaleString()} reviews) • Score ${h.score}/10 — ${h.nights} night${h.nights>1?'s':''}</span></span>
           <span class="oprice" id="sakhi-${h.key}">—</span>
         </label>
       `;
