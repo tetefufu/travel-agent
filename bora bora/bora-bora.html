@@ -47,7 +47,8 @@
   /* itinerary */
   .day-row{display:flex; gap:8px; padding:4px 0; border-bottom:1px solid var(--line); font-size:0.87em;}
   .day-row .dnum{flex:0 0 34px; color:var(--gold); font-weight:700;}
-  .day-row .ddate{flex:0 0 64px; color:var(--muted); font-size:0.9em;}
+  .day-row .ddate{flex:0 0 64px; color:var(--muted); font-size:0.9em; display:flex; flex-direction:column; gap:2px;}
+  .day-row .dtravel{font-size:0.8em; opacity:.85;}
   .day-row .dtext{flex:1;}
   .loc-hd{background:var(--rowalt); font-weight:600; color:var(--navy); padding:5px 6px; margin-top:6px; font-size:0.82em; text-transform:uppercase; letter-spacing:.03em;}
 
@@ -107,7 +108,7 @@
       <tr><td>Bora Bora hotel</td><td id="c-bbhotel">—</td></tr>
       <tr><td>Bora Bora activities + meals</td><td id="c-bbmisc">—</td></tr>
       <tr><td>California hotels (10 nights)</td><td id="c-cahotel">—</td></tr>
-      <tr><td>California car rental, meals, activities</td><td id="c-camisc">—</td></tr>
+      <tr><td>California car rental + activities</td><td id="c-camisc">—</td></tr>
     </table>
   </section>
 
@@ -178,6 +179,16 @@
         <div id="caHotels"></div>
         <div id="sakhiHotels"></div>
         <div class="note" id="caModeNote"></div>
+      </details>
+    </div>
+
+    <div class="field">
+      <details>
+        <summary>California car rental &amp; activities</summary>
+        <h3>Car rental (SF pickup → LA drop-off, ~10 days)</h3>
+        <div id="caCarOptions"></div>
+        <h3>Activities — Napa/Sonoma wine tours</h3>
+        <div id="caActivities"></div>
       </details>
     </div>
   </section>
@@ -256,9 +267,29 @@ const CA_CHEAP_HOTELS = [
   {key:'la', name:'Montrose at Beverly Hills, West Hollywood (4.7★, 1,357 reviews)', nightRate:1117, nights:4, url:'https://www.tripadvisor.com/Hotel_Review-g33252-d82586-Reviews-Montrose_at_Beverly_Hills-West_Hollywood_California.html'},
 ];
 const CA_CHEAP_TOTAL = CA_CHEAP_HOTELS.reduce((s,h)=>s+h.nightRate*h.nights, 0);
-const CA_MISC_PER_NIGHT = 1093; // car rental + meals + activities, unchanged methodology from prior estimate, scaled to 10 CA nights
-const CA_ONEWAY_DROPFEE = 735; // AED, ~$200 USD midpoint of $100-300 one-way SF->LA drop fee range (Hertz/Avis/Enterprise, researched Nov 2026) — confirm exact fee with chosen rental company at booking
+const CA_ONEWAY_DROPFEE = 735; // AED, ~$200 USD midpoint of $100-300 one-way SF->LA drop fee range (Hertz/Avis/Enterprise, researched Nov 2026) — Sixt itself may run $0 on this exact SF->LA corridor per aggregator notes (rental24h/differentdropoff), unconfirmed — confirm exact fee with chosen rental company at booking
 const CA_NIGHTS_TOTAL = 10;
+
+// Car rental (added 2026-12-11): replaces the old flat CA_MISC_PER_NIGHT guess (1,093 AED/night,
+// which silently bundled an assumed meals cost — contrary to this plan's own "exclude food" rule).
+// perDay rates are aggregator estimates (rental24h.com/Kayak for Sixt; web search for Hertz) for a
+// ~10-day SF pickup -> LA drop-off rental — confirm at booking.
+const CA_CAR_OPTIONS = [
+  {id:'x5-wharf', name:"BMW X5 — Sixt, SF Fisherman's Wharf pickup", perDay:327, url:'https://www.sixt.com/rental-services/one-way-car-rental/san-francisco-los-angeles/', note:'Aggregator estimate, confirm exact quote at booking.'},
+  {id:'hertz-suv', name:'Standard SUV — Hertz', perDay:257, url:'https://www.hertz.com/rentacar/reservation/', note:'E.g. Toyota Highlander/Jeep Grand Cherokee class — aggregator estimate ($59–99/day range), confirm at booking.'},
+];
+
+// Activities (added 2026-12-11): Napa/Sonoma wine tours, real/bookable, researched to fit a
+// luxury-leaning, Instagram-worthy, vegetarian-friendly couple. Prices per couple (AED), converted
+// at 3.67 AED/USD. Castello di Amorosa + Domaine Carneros checked by default; the rest are pricier
+// alternatives to swap in.
+const CA_ACTIVITIES = [
+  {id:'castello', name:'Castello di Amorosa — guided tour + cheese/charcuterie pairing (Calistoga)', price:844, checked:true, note:'Tuscan castle replica with underground barrel caves, one of Napa’s most photographed wineries — $115pp, request a vegetarian pairing swap. "Cabernet Is King" upgrade: 1,284 AED.', url:'https://castellodiamorosa.com/large-groups'},
+  {id:'carneros', name:'Domaine Carneros — "Your Ultimate Carneros" seated terrace tasting', price:2019, checked:true, note:'French château on a hilltop overlooking vineyards, sparkling/champagne focus — $275pp.', url:'https://www.domainecarneros.com/visit/your-ultimate-carneros'},
+  {id:'heli', name:'VIP Napa/Sonoma Helicopter Wine Tasting', price:3193, checked:false, note:'30-min helicopter flight + private landing at a hilltop estate (Artesa), max 6 guests — $435pp.', url:'https://www.viator.com/tours/San-Francisco/Viator-VIP-Napa-by-Helicopter-with-Wine-Tasting-and-Food-Pairing/d651-3538VIPNAPA'},
+  {id:'moonmtn', name:'Private Small-Wineries Tour, Moon Mountain overlook (Sonoma)', price:3296, checked:false, note:'Private guide + vehicle, boutique wineries, chef-prepared picnic lunch, ~6hrs — $449pp.', url:'https://happytovisit.com/sonoma-wine-tour-private-access-to-small-wineries/'},
+  {id:'beau', name:'Beau Wine Tours — private chauffeured custom day', price:2734, checked:false, note:'Fully bespoke, you pick the wineries, priced per group not per person — from $745/group.', url:'https://sonomawinetours.org/guides/platypus-and-beau-wine-tours-alternatives/'},
+];
 // Reversed from Sakhi's original LA→SF route (bora bora/updates-2026-12/sakhi route.txt) to match the
 // real booked flights: arrive SFO (Emirates PNR MSAE8W), depart for Bora Bora from LAX (Air Tahiti Nui
 // PNR 582PXQ, night of 8 May). Only 7 nights exist between arrival (1 May) and that departure, so Big
@@ -609,6 +640,28 @@ function populateActivities(){
   `).join('') + `<div class="note">+ ${BB_MEALS_EST.toLocaleString()} AED estimated dining for ${BB_NIGHTS} nights (≈${Math.round(BB_MEALS_EST/BB_NIGHTS).toLocaleString()} AED/day for lunch + dinner — breakfast is already included in the St. Regis rate) — included in total, not itemised above.</div>`;
 }
 
+function populateCACarOptions(){
+  const el = document.getElementById('caCarOptions');
+  el.innerHTML = CA_CAR_OPTIONS.map((c,i)=>`
+    <label class="opt-row" data-car="${c.id}">
+      <input type="radio" name="cacar" value="${c.id}" ${i===0?'checked':''}>
+      <span class="oname"><a href="${c.url}" target="_blank" rel="noopener">${c.name}</a><span class="opt-sub">${c.note}</span></span>
+      <span class="oprice" id="cacar-${c.id}">—</span>
+    </label>
+  `).join('');
+}
+
+function populateCAActivities(){
+  const el = document.getElementById('caActivities');
+  el.innerHTML = CA_ACTIVITIES.map(a=>`
+    <label class="opt-row">
+      <input type="checkbox" id="caact-${a.id}" ${a.checked?'checked':''}>
+      <span class="oname"><a href="${a.url}" target="_blank" rel="noopener">${a.name}</a><span class="opt-sub">${a.note}</span></span>
+      <span class="oprice">${a.price.toLocaleString()} AED</span>
+    </label>
+  `).join('');
+}
+
 function populateCAHotels(){
   const el = document.getElementById('caHotels');
   el.innerHTML = CA_HOTELS.map(h=>`
@@ -643,6 +696,37 @@ function populateSakhiHotels(){
 }
 
 const RETURN_HUB = {1:'LAX', 2:'SFO', 3:'LAX'};
+
+// Pulls a "(~3h)"/"(~4-5h)"/"(~30-45min)" drive duration out of a day's prose into a separate
+// icon label (keeping any trailing note in the same parens, e.g. "(~4-5h, optional Hearst Castle)"
+// -> label "~5h" + text keeps "(optional Hearst Castle)") — a range collapses to its upper bound,
+// a single value to save space, always expressed in hours (minutes under 1h become "<1h"). Flight
+// days get an estimated single-value duration too (real
+// per-leg durations aren't tracked anywhere in this file — ponytail: route-keyword -> rough real-world
+// duration, long-haul DXB legs ~16h, LAX<->SFO hop ~1.5h, the Tahiti/Bora Bora leg ~8h, the Bora
+// Bora<->Papeete inter-island hop itself ignored as the day's dominant leg dwarfs it).
+function splitTravelInfo(text){
+  const durMatch = text.match(/\(~?([\d.]+)(?:–([\d.]+))?\s*(h|hrs?|min)\b(?:,\s*([^)]*))?\)/);
+  let carLabel = null, cleaned = text;
+  if(durMatch){
+    const num = parseFloat(durMatch[2] || durMatch[1]);
+    const hours = /min$/.test(durMatch[3]) ? num / 60 : num;
+    carLabel = hours < 1 ? '<1h' : '~' + (Math.round(hours * 2) / 2) + 'h';
+    const trailing = durMatch[4];
+    const replacement = trailing ? `(${trailing})` : '';
+    cleaned = (text.slice(0, durMatch.index) + replacement + text.slice(durMatch.index + durMatch[0].length))
+      .replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').replace(/,\s*$/, '').trim();
+  }
+  // "Arrive ..." days describe landing from a flight flagged on its own (earlier) departure day —
+  // e.g. fam1/fam3's "late-night flight to Papeete" on Day8 vs. "Arrive Papeete... Bora Bora" on
+  // Day9 are the same overnight flight; only the departure day gets the icon, like every other leg.
+  let flightLabel = null;
+  if(/^Arrive /.test(text)) flightLabel = null;
+  else if(/^Depart |→\s*Dubai/.test(text)) flightLabel = '16h';
+  else if(/domestic hop/.test(text)) flightLabel = '1.5h';
+  else if(/overnight flight|late-night flight|Papeete|\(BOB\)/.test(text)) flightLabel = '8h';
+  return {carLabel, flightLabel, cleaned};
+}
 
 function renderItinerary(weekIso, family, bufferNight, isSakhi){
   const el = document.getElementById('itinerary');
@@ -680,7 +764,11 @@ function renderItinerary(weekIso, family, bufferNight, isSakhi){
       html += `<div class="loc-hd">${loc}</div>`;
       lastLoc = loc;
     }
-    html += `<div class="day-row"><span class="dnum">D${n}</span><span class="ddate">${fmtDate(date)}</span><span class="dtext">${text}</span></div>`;
+    const {carLabel, flightLabel, cleaned} = splitTravelInfo(text);
+    let travelHtml = '';
+    if(carLabel) travelHtml += `<span class="dtravel">🚗 ${carLabel}</span>`;
+    if(flightLabel) travelHtml += `<span class="dtravel">✈️ ${flightLabel}</span>`;
+    html += `<div class="day-row"><span class="dnum">D${n}</span><span class="ddate">${fmtDate(date)}${travelHtml}</span><span class="dtext">${cleaned}</span></div>`;
   }
   el.innerHTML = html;
 }
@@ -724,6 +812,20 @@ function computeActivitiesCost(){
     if(cb && cb.checked){ total += a.price; count++; }
   });
   return {total: total + BB_MEALS_EST, count};
+}
+
+function computeCACarCost(carId, caNights){
+  const c = CA_CAR_OPTIONS.find(o=>o.id===carId) || CA_CAR_OPTIONS[0];
+  return Math.round(c.perDay * caNights);
+}
+
+function computeCAActivitiesCost(){
+  let total = 0;
+  CA_ACTIVITIES.forEach(a=>{
+    const cb = document.getElementById('caact-'+a.id);
+    if(cb && cb.checked) total += a.price;
+  });
+  return total;
 }
 
 function computeCAHotelCost(weekIdx, caMode){
@@ -843,7 +945,7 @@ function updateBudget(){
   const caHotelTotal = ca.total;
   document.getElementById('caHotels').style.display = useSakhi ? 'none' : '';
   document.getElementById('sakhiHotels').style.display = useSakhi ? '' : 'none';
-  document.getElementById('c-cahotel').textContent = caHotelTotal.toLocaleString() + ' AED' + ((caMode==='lux' || caMode==='sakhi') && ca.anyEstimated?' ★':'');
+  document.getElementById('c-cahotel').textContent = caHotelTotal.toLocaleString() + ' AED';
   document.getElementById('caModeNote').textContent = skipCA
     ? 'California hotels, car rental, meals, activities and buffer night all set to 0 AED. The flight option above still routes via California — no verified direct DXB↔Bora Bora fare exists in this repo yet, so the flight line is unchanged.'
     : useSakhi
@@ -867,9 +969,24 @@ function updateBudget(){
   document.getElementById('bufferNightPrice').textContent = skipCA ? '0 AED — skipped' : hubNightRate.toLocaleString() + ' AED (' + hub + ')';
   const bufferCost = (bufferNight && !skipCA) ? hubNightRate : 0;
 
-  // CA misc (car rental + meals + activities, plus the one-way SF->LA rental drop fee)
+  // CA car rental + activities (meals excluded — normal daily spend, not an incremental cost)
   const caNights = useSakhi ? SAKHI_NIGHTS_TOTAL : CA_NIGHTS_TOTAL;
-  const caMisc = skipCA ? 0 : Math.round(CA_MISC_PER_NIGHT * caNights) + CA_ONEWAY_DROPFEE;
+  const carId = document.querySelector('input[name="cacar"]:checked').value;
+  CA_CAR_OPTIONS.forEach(c=>{
+    const cell = document.getElementById('cacar-'+c.id);
+    if(cell) cell.textContent = Math.round(c.perDay * caNights).toLocaleString() + ' AED';
+  });
+  document.querySelectorAll('#caCarOptions .opt-row').forEach(row=>{
+    row.classList.toggle('selected', row.dataset.car === carId);
+  });
+  document.querySelectorAll('#caActivities .opt-row').forEach(row=>{
+    const cb = row.querySelector('input[type=checkbox]');
+    row.classList.toggle('selected', cb && cb.checked);
+  });
+  const caCarCost = skipCA ? 0 : computeCACarCost(carId, caNights);
+  const caActivitiesCost = skipCA ? 0 : computeCAActivitiesCost();
+  const caDropFee = skipCA ? 0 : CA_ONEWAY_DROPFEE;
+  const caMisc = caCarCost + caActivitiesCost + caDropFee;
   document.getElementById('c-camisc').textContent = caMisc.toLocaleString() + ' AED';
 
   // total
@@ -913,6 +1030,25 @@ function selfTest(){
   const laSoldOut = getCARate(4, 'la');
   assertEq('LA sold-out week4 estimated flag', laSoldOut.estimated, true);
   assertEq('LA sold-out week4 fallback value', laSoldOut.value, 4712);
+  // splitTravelInfo: drive-duration extraction (plain case + kept trailing note)
+  const plainDrive = splitTravelInfo('drive SF → Monterey → Carmel (~3h), evening in Carmel-by-the-Sea');
+  assertEq('splitTravelInfo plain duration label', plainDrive.carLabel, '~3h');
+  assertEq('splitTravelInfo plain duration cleaned text', plainDrive.cleaned, 'drive SF → Monterey → Carmel, evening in Carmel-by-the-Sea');
+  const noteDrive = splitTravelInfo('drive via Cambria/San Simeon (~4–5h, optional Hearst Castle), evening on State Street');
+  assertEq('splitTravelInfo range collapses to upper bound', noteDrive.carLabel, '~5h');
+  assertEq('splitTravelInfo kept-note cleaned text', noteDrive.cleaned, 'drive via Cambria/San Simeon (optional Hearst Castle), evening on State Street');
+  assertEq('splitTravelInfo minutes under 1h', splitTravelInfo('short drive (~30–45min), McWay Falls, Bixby Bridge, Pfeiffer Beach').carLabel, '<1h');
+  // flight duration: real estimate on a real flight day, null on the day-15 arrival day and the
+  // buffer-night text (guards the "flight-delay" false positive)
+  assertEq('splitTravelInfo flags overnight flight day', splitTravelInfo('Bora Bora (BOB) → Papeete (PPT), overnight flight to LAX').flightLabel, '8h');
+  assertEq('splitTravelInfo day15 arrival is not a flight', splitTravelInfo('Arrive Los Angeles, easy day').flightLabel, null);
+  assertEq('splitTravelInfo buffer night is not a flight', splitTravelInfo('Los Angeles — buffer night (flight-delay safety margin)').flightLabel, null);
+  // regression: the Bora Bora arrival day must not re-flag the same overnight flight already
+  // shown on its departure day (fam1/fam3 Day8 "late-night flight to Papeete" -> Day9 "Arrive...")
+  assertEq('splitTravelInfo arrival day has no duplicate flight icon', splitTravelInfo('Arrive Papeete (PPT) → Bora Bora (BOB), St. Regis check-in').flightLabel, null);
+  assertEq('splitTravelInfo departure day keeps the flight icon', splitTravelInfo('Los Angeles — free day, return rental car, late-night flight to Papeete (TN111 23:00)').flightLabel, '8h');
+  assertEq('splitTravelInfo fam2 combined hop+longhaul day still flags', splitTravelInfo('SFO → Papeete (PPT) → Bora Bora (BOB), resort check-in').flightLabel, '8h');
+
   // skip-California mode zeroes every CA cost line
   const caSelect = document.getElementById('caMode');
   const prevCAMode = caSelect.value;
@@ -965,6 +1101,8 @@ function init(){
   populateActivities();
   populateCAHotels();
   populateSakhiHotels();
+  populateCACarOptions();
+  populateCAActivities();
 
   document.getElementById('weekSelect').addEventListener('change', updateBudget);
   document.getElementById('flightSelect').addEventListener('change', updateBudget);
@@ -975,6 +1113,10 @@ function init(){
   document.querySelectorAll('input[name="bbhotel"]').forEach(r=>r.addEventListener('change', updateBudget));
   ACTIVITIES.forEach(a=>{
     document.getElementById('act-'+a.id).addEventListener('change', updateBudget);
+  });
+  document.querySelectorAll('input[name="cacar"]').forEach(r=>r.addEventListener('change', updateBudget));
+  CA_ACTIVITIES.forEach(a=>{
+    document.getElementById('caact-'+a.id).addEventListener('change', updateBudget);
   });
   // Sakhi route hotel selections
   SAKHI_STOPS.forEach(stop=>{
