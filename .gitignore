@@ -16,3 +16,4 @@
 *.tiff
 *.tif
 .DS_Store
+.env

@@ -75,6 +75,7 @@ Confirms the known constraint: **no branded/large conventional hotel clears the 
 | Alisal Ranch | NEW | 4.6★ | 513 | ~5,230–8,120 | Preferred Hotels & Resorts, 10,000-acre historic ranch | not verified | One 2★ outlier: "far too expensive" — a value gripe, not structural | Yes + jacuzzi | Clears every filter but priced well above this stop's budget share — a luxury anchor, not a swap |
 | **The Genevieve Hotel** | NEW — gem | **4.8★** | **927** | **~1,548** | Independent, 20-room "Four Diamond" boutique | Modern, jetted tub | No structural themes; only "no pool" as a guest gripe | **No** — jacuzzi + sauna + firepits, confirmed no pool | Strongest numeric gem found, but **fails the pool dealbreaker** |
 | The Landsby | NEW | 4.5★ | 1,187 | ~716 | Independent, 51-room boutique | Modern (renovated) | — | **No** — guest review titled "No Pool!" | Same pool dealbreaker as Genevieve |
+| Skyview Los Alamos | NEW | **4.1★** | 82 | ~976 | Independent, 33-room boutique | Modern (marble) | Recurring noise/room-size complaints; pool closed without notice — structural, not one-off | **Yes** — heated, 21+ adults-only | Reject — below the 4.5★ floor despite cheap rate + stylish adults-only pool |
 
 **Recommendation:** no change — Fess Parker already clears every floor including the pool requirement. Genevieve/Landsby are tempting on price+rating but both fail the pool dealbreaker (same rule that excluded LA's "Castle Feliz" Airbnb and SYV's own Hotel Ynez-tier options).
 
