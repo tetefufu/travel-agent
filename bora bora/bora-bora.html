@@ -162,7 +162,7 @@
         </label>
         <label class="opt-row" style="margin-top:6px;">
           <input type="checkbox" id="bufferNight">
-          <span class="oname">Add LAX/SFO buffer night after Bora Bora<span class="opt-sub">off by default — the locked calendar's split LA stay (1 night pre / 3 nights post) already exceeds this; only needed if exploring a non-booked week</span></span>
+          <span class="oname">Add LAX/SFO buffer night after Bora Bora<span class="opt-sub">off by default — the locked calendar's LA stay (3 nights, all post-Bora Bora) already exceeds this; only needed if exploring a non-booked week</span></span>
           <span class="oprice" id="bufferNightPrice">—</span>
         </label>
       </details>
@@ -308,11 +308,11 @@ const CA_ACTIVITIES = [
 ];
 // Reversed from Sakhi's original LA→SF route (bora bora/updates-2026-12/sakhi route.txt) to match the
 // real booked flights: arrive SFO (Emirates PNR MSAE8W), depart for Bora Bora from LAX (Air Tahiti Nui
-// PNR 582PXQ, night of 8 May). Only 7 nights exist between arrival (1 May) and that departure, so Big
-// Sur is trimmed 2->1 night and Santa Barbara is dropped as a dedicated stop (now an optional day trip
-// during the post-Bora Bora LA stay instead). The booked return (land LAX 15 May, fly home 18 May,
-// PNR MSAE8W) opens a real 3-night LA gap, covered here by the new 'la' stop.
-const SAKHI_NIGHTS_TOTAL = 10; // 6 stops: SF(2) + Sonoma(2) + Carmel(1) + BigSur(1) + SYV(1) + LA(3, post-BB)
+// PNR 582PXQ, night of 8 May). Only 7 nights exist between arrival (1 May) and that departure, so
+// Sonoma is trimmed to 1 night (Big Sur gets 2 instead) and Santa Barbara is dropped as a dedicated
+// stop (now an optional day trip during the post-Bora Bora LA stay instead). The booked return (land
+// LAX 15 May, fly home 18 May, PNR MSAE8W) opens a real 3-night LA gap, covered here by the new 'la' stop.
+const SAKHI_NIGHTS_TOTAL = 10; // 6 stops: SF(2) + Sonoma(1) + Carmel(1) + BigSur(2) + SYV(1) + LA(3, post-BB)
 
 const SAKHI_STOPS = [
   {key:'sf', label:'San Francisco'},
@@ -333,18 +333,18 @@ const SAKHI_HOTEL_OPTIONS = [
   {stop:'sf', key:'fourseasons', name:'Four Seasons Hotel San Francisco', nights:2, rate:2350, ta:'4.5★', taCount:2167, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d224953-Reviews-Four_Seasons_Hotel_San_Francisco-San_Francisco_California.html', estimated:true},
   {stop:'sf', key:'beacongrand', name:'Beacon Grand, A Union Square Hotel', nights:2, rate:1127, ta:'4.5★', taCount:1314, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g60713-d81377-Reviews-Beacon_Grand_A_Union_Square_Hotel-San_Francisco_California.html', estimated:true},
   // Sonoma Valley
-  {stop:'sonoma', key:'kenwood', name:'Kenwood Inn & Spa', nights:2, rate:1843, ta:'4.6★', taCount:833, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g32554-d112442-Reviews-Kenwood_Inn_and_Spa-Kenwood_Sonoma_County_California.html', estimated:false},
-  {stop:'sonoma', key:'macarthur', name:'MacArthur Place Hotel & Spa', nights:2, rate:3872, ta:'4.6★', taCount:1350, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g33107-d117820-Reviews-Macarthur_Place_Hotel_Spa-Sonoma_Sonoma_County_California.html', estimated:false},
-  {stop:'sonoma', key:'gaige', name:'Gaige House', nights:2, rate:1570, ta:'4.5★', taCount:692, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g32429-d73538-Reviews-Gaige_House-Glen_Ellen_Sonoma_County_California.html', estimated:false},
+  {stop:'sonoma', key:'kenwood', name:'Kenwood Inn & Spa', nights:1, rate:1843, ta:'4.6★', taCount:833, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g32554-d112442-Reviews-Kenwood_Inn_and_Spa-Kenwood_Sonoma_County_California.html', estimated:false},
+  {stop:'sonoma', key:'macarthur', name:'MacArthur Place Hotel & Spa', nights:1, rate:3872, ta:'4.6★', taCount:1350, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g33107-d117820-Reviews-Macarthur_Place_Hotel_Spa-Sonoma_Sonoma_County_California.html', estimated:false},
+  {stop:'sonoma', key:'gaige', name:'Gaige House', nights:1, rate:1570, ta:'4.5★', taCount:692, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g32429-d73538-Reviews-Gaige_House-Glen_Ellen_Sonoma_County_California.html', estimated:false},
   // Added 2026-12-07 after full-round research (bora bora/hotel-research-2026-12.md): design-forward
   // Airbnb houses, not hotels — url/rating are Airbnb's, not TripAdvisor (no TripAdvisor page exists).
-  {stop:'sonoma', key:'sonomavista', name:'Sonoma Valley Vacation Home with Seasonal Pool (Airbnb)', nights:2, rate:2378, ta:'4.99★', taCount:277, score:8, url:'https://www.airbnb.com/rooms/2041729', estimated:true},
-  {stop:'sonoma', key:'designersonoma', name:'Designer Sonoma Getaway with Pool, Hot Tub & Bocce (Airbnb)', nights:2, rate:4150, ta:'4.95★', taCount:564, score:7, url:'https://www.airbnb.com/rooms/13625550', estimated:true},
+  {stop:'sonoma', key:'sonomavista', name:'Sonoma Valley Vacation Home with Seasonal Pool (Airbnb)', nights:1, rate:2378, ta:'4.99★', taCount:277, score:8, url:'https://www.airbnb.com/rooms/2041729', estimated:true},
+  {stop:'sonoma', key:'designersonoma', name:'Designer Sonoma Getaway with Pool, Hot Tub & Bocce (Airbnb)', nights:1, rate:4150, ta:'4.95★', taCount:564, score:7, url:'https://www.airbnb.com/rooms/13625550', estimated:true},
   // Added 2026-12-07pm from Instagram-sourced research (bora bora/hotel-research-2026-12-instagram.md).
   // Montage: recurring hot-water/low-pressure complaints. Auberge: iconic, but request a renovated room
   // (some have a dated/scratched tub).
-  {stop:'sonoma', key:'montagehealdsburg', name:'Montage Healdsburg', nights:2, rate:2936, ta:'4.5★', taCount:329, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32482-d21177264-Reviews-Montage_Healdsburg-Healdsburg_Sonoma_County_California.html', estimated:true},
-  {stop:'sonoma', key:'aubergedusoleil', name:'Auberge du Soleil', nights:2, rate:6239, ta:'4.7★', taCount:1190, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32997-d111930-Reviews-Auberge_du_Soleil-Rutherford_Napa_Valley_California.html', estimated:true},
+  {stop:'sonoma', key:'montagehealdsburg', name:'Montage Healdsburg', nights:1, rate:2936, ta:'4.5★', taCount:329, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32482-d21177264-Reviews-Montage_Healdsburg-Healdsburg_Sonoma_County_California.html', estimated:true},
+  {stop:'sonoma', key:'aubergedusoleil', name:'Auberge du Soleil', nights:1, rate:6239, ta:'4.7★', taCount:1190, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32997-d111930-Reviews-Auberge_du_Soleil-Rutherford_Napa_Valley_California.html', estimated:true},
   // Carmel
   {stop:'carmel', key:'villamara', name:'Villa Mara Carmel', nights:1, rate:3193, ta:'4.9★', taCount:173, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d113652-Reviews-Villa_Mara_Carmel-Carmel_Monterey_County_California.html', estimated:false},
   {stop:'carmel', key:'auberge', name:"L'Auberge Carmel", nights:1, rate:3175, ta:'4.2★', taCount:543, score:5, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d124647-Reviews-L_Auberge_Carmel-Carmel_Monterey_County_California.html', estimated:false},
@@ -362,13 +362,13 @@ const SAKHI_HOTEL_OPTIONS = [
   {stop:'carmel', key:'pebblebeach', name:'The Lodge at Pebble Beach', nights:1, rate:5505, ta:'4.5★', taCount:594, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32867-d79250-Reviews-The_Lodge_at_Pebble_Beach-Pebble_Beach_Monterey_County_California.html', estimated:true},
   {stop:'carmel', key:'lepetitpali8th', name:'Le Petit Pali at 8th Avenue', nights:1, rate:1523, ta:'4.5★', taCount:882, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d76389-Reviews-Le_Petit_Pali_At_8th_Ave-Carmel_Monterey_County_California.html', estimated:true},
   {stop:'carmel', key:'hotelcarmel', name:'Hotel Carmel', nights:1, rate:1527, ta:'4.1★', taCount:652, score:4, url:'https://www.tripadvisor.com/Hotel_Review-g32172-d9854044-Reviews-Hotel_Carmel-Carmel_Monterey_County_California.html', estimated:true},
-  // Big Sur — trimmed to 1 night (was 2) to fit the real 7-night pre-Bora Bora window
-  {stop:'bigsur', key:'postranch', name:'Post Ranch Inn', nights:1, rate:8490, ta:'4.7★', taCount:1983, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d261216-Reviews-Post_Ranch_Inn-Big_Sur_California.html', estimated:false},
-  {stop:'bigsur', key:'alila', name:'Alila Ventana Big Sur', nights:1, rate:10374, ta:'4.4★', taCount:1373, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d143905-Reviews-Alila_Ventana_Big_Sur-Big_Sur_California.html', estimated:false},
-  {stop:'bigsur', key:'glenoaks', name:'Glen Oaks Big Sur', nights:1, rate:1585, ta:'4.6★', taCount:1590, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d268573-Reviews-Glen_Oaks_Big_Sur-Big_Sur_California.html', estimated:false},
+  // Big Sur — 2 nights (Sonoma trimmed to 1 to make room, see note above)
+  {stop:'bigsur', key:'postranch', name:'Post Ranch Inn', nights:2, rate:8490, ta:'4.7★', taCount:1983, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d261216-Reviews-Post_Ranch_Inn-Big_Sur_California.html', estimated:false},
+  {stop:'bigsur', key:'alila', name:'Alila Ventana Big Sur', nights:2, rate:10374, ta:'4.4★', taCount:1373, score:6, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d143905-Reviews-Alila_Ventana_Big_Sur-Big_Sur_California.html', estimated:false},
+  {stop:'bigsur', key:'glenoaks', name:'Glen Oaks Big Sur', nights:2, rate:1585, ta:'4.6★', taCount:1590, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d268573-Reviews-Glen_Oaks_Big_Sur-Big_Sur_California.html', estimated:false},
   // Added 2026-12-07 after full-round research (bora bora/hotel-research-2026-12.md): #1 of 8 Big Sur
   // hotels, real pool+hot tub (rare here) — but eco-glamping yurts, not a conventional room, confirm format.
-  {stop:'bigsur', key:'treebones', name:'Treebones Resort', nights:1, rate:1200, ta:'4.6★', taCount:1481, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d543006-Reviews-Treebones_Resort-Big_Sur_California.html', estimated:true},
+  {stop:'bigsur', key:'treebones', name:'Treebones Resort', nights:2, rate:1200, ta:'4.6★', taCount:1481, score:8, url:'https://www.tripadvisor.com/Hotel_Review-g240329-d543006-Reviews-Treebones_Resort-Big_Sur_California.html', estimated:true},
   // Santa Ynez Valley
   {stop:'syv', key:'fessparker', name:'Fess Parker Wine Country Inn', nights:1, rate:3030, ta:'4.7★', taCount:678, score:9, url:'https://www.tripadvisor.com/Hotel_Review-g32660-d190268-Reviews-Fess_Parker_Wine_Country_Inn-Los_Olivos_California.html', estimated:false},
   {stop:'syv', key:'mattei', name:"The Inn at Mattei's Tavern", nights:1, rate:5025, ta:'4.7★', taCount:241, score:7, url:'https://www.tripadvisor.com/Hotel_Review-g32660-d23787174-Reviews-The_Inn_at_Mattei_s_Tavern-Los_Olivos_California.html', estimated:false},
@@ -553,14 +553,14 @@ const STANDARD_LOC = {3:'San Francisco', 4:'Carmel', 5:'Big Sur', 6:'Santa Barba
 
 const SAKHI_ROUTE_DAYS = {
   3:'San Francisco → Sonoma Valley — drive (~1–1.5h), explore Glen Ellen and Sonoma Plaza',
-  4:'Sonoma Valley — winery lunches and outdoor tastings, short countryside hike',
-  5:'Sonoma Valley → Carmel — drive (~3–4h, backtracks past the Bay), evening in Carmel-by-the-Sea',
-  6:'Carmel → Big Sur — short drive (~30–45min), McWay Falls, Bixby Bridge, Pfeiffer Beach',
+  4:'Sonoma Valley → Carmel — drive (~3–4h, backtracks past the Bay), evening in Carmel-by-the-Sea',
+  5:'Carmel → Big Sur — short drive (~30–45min), McWay Falls, Bixby Bridge, Pfeiffer Beach',
+  6:'Big Sur — full day, Pfeiffer Big Sur hikes and coastline, Nepenthe sunset',
   7:'Big Sur → Santa Ynez Valley — drive via Highway 1 (~5–6h, pit stops Paso Robles, Morro Bay/Cambria), winery lunch in Los Olivos',
   8:'Santa Ynez Valley → LAX — drive (~2.5–3h), return rental car, late-night flight to Papeete (TN111 23:00) ⚠ long day',
   16:'Los Angeles — optional Santa Barbara day trip (~1.5–2h each way) or hotel pool/relax',
 };
-const SAKHI_LOC = {3:'Sonoma Valley', 4:'Sonoma Valley', 5:'Carmel', 6:'Big Sur', 7:'Santa Ynez Valley', 8:'Los Angeles'};
+const SAKHI_LOC = {3:'Sonoma Valley', 4:'Carmel', 5:'Big Sur', 6:'Big Sur', 7:'Santa Ynez Valley', 8:'Los Angeles'};
 
 const LOC_FOR_DAY = {1:'San Francisco', 2:'San Francisco', 9:'Bora Bora', 10:'Bora Bora', 11:'Bora Bora', 12:'Bora Bora', 13:'Bora Bora', 14:'In Transit', 16:'Los Angeles', 17:'Los Angeles'};
 
@@ -1095,8 +1095,8 @@ function selfTest(){
   // Sakhi route tests
   assertEq('sakhi nights total', SAKHI_NIGHTS_TOTAL, 10);
   assertEq('sakhi stops count', SAKHI_STOPS.length, 6);
-  // Default picks (cheapest rate per stop): Kabuki(1212x2) + Gaige House(1570x2) + Stilwell(2466) + Glen Oaks(1585x1, trimmed) + Fess Parker(3030) + Montrose(1117x3)
-  const defaultSakhiCost = (1212*2) + (1570*2) + 2466 + 1585 + 3030 + (1117*3);
+  // Default picks (cheapest rate per stop): Kabuki(1212x2) + Gaige House(1570x1) + Stilwell(2466) + Glen Oaks(1585x2) + Fess Parker(3030) + Montrose(1117x3)
+  const defaultSakhiCost = (1212*2) + (1570*1) + 2466 + (1585*2) + 3030 + (1117*3);
   const prevCAModeForSakhiTest = document.getElementById('caMode').value;
   document.getElementById('caMode').value = 'sakhi';
   updateBudget();
