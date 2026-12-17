@@ -86,6 +86,11 @@
   details{margin-top:6px;}
   summary{cursor:pointer; font-size:0.85em; color:var(--navy); font-weight:600; padding:4px 0;}
 
+  table.flighttimes{width:100%; border-collapse:collapse; font-size:0.82em; margin:6px 0 10px;}
+  table.flighttimes th{text-align:left; color:var(--navy); border-bottom:2px solid var(--navy); padding:4px 6px; font-weight:600;}
+  table.flighttimes td{padding:4px 6px; border-bottom:1px solid var(--line);}
+  table.flighttimes td:nth-child(3), table.flighttimes td:nth-child(4){white-space:nowrap; font-variant-numeric:tabular-nums;}
+
   footer{margin-top:20px; font-size:0.75em; color:var(--muted); border-top:1px solid var(--line); padding-top:10px;}
 </style>
 </head>
@@ -128,6 +133,17 @@
     <div class="field">
       <details>
         <summary>Flights (2 pax, all legs)</summary>
+        <table class="flighttimes">
+          <thead><tr><th>Flight</th><th>Route</th><th>DEP</th><th>ARR</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>EK225</td><td>DXB → SFO</td><td>1 May, 09:10</td><td>1 May, 14:00</td><td>15h 50m</td></tr>
+            <tr><td>TN111</td><td>LAX → PPT</td><td>8 May, 23:00</td><td>9 May, 04:10</td><td>8h 10m</td></tr>
+            <tr><td>TN2071</td><td>PPT → BOB</td><td>9 May, 07:00</td><td>9 May, 07:50</td><td>0h 50m</td></tr>
+            <tr><td>TN2056</td><td>BOB → PPT</td><td>14 May, 18:45</td><td>14 May, 19:35</td><td>0h 50m</td></tr>
+            <tr><td>TN8</td><td>PPT → LAX</td><td>14 May, 23:45</td><td>15 May, 10:35</td><td>7h 50m</td></tr>
+            <tr><td>EK216</td><td>LAX → DXB</td><td>18 May, 16:40</td><td>19 May, 19:30</td><td>15h 50m</td></tr>
+          </tbody>
+        </table>
         <select id="flightSelect"></select>
         <div class="hop-row" id="tahitiRow">
           <label class="fieldlabel" style="margin-top:6px;">LAX ↔ Papeete ↔ Bora Bora (same dates, cabin/carrier choice)</label>
